@@ -4,7 +4,7 @@
     "01 · La misión",
     "Laura tiene que revisar contratación pública sin leer cada expediente",
     "El producto de hoy no es un tablero vacío: será una adquisición reproducible. Recibimos una fuente, comprobamos identidad, exploramos contenido, dividimos lotes y entregamos RAW. En la siguiente sesión diseñaremos la arquitectura que lo recibe.",
-    "Identifica qué pregunta podrías responder con objeto contractual y entidad, y cuál exige otras variables.",
+    "En una frase: qué representa una fila, qué afirmación permite el corpus y qué dato necesitarías para explicar el gasto.",
     "Un registro representa un proceso en este corpus; no contiene valor contractual. No confundir con la API de contratos.",
     "flow",
     [
@@ -50,8 +50,8 @@
     ],
     {
       "phase": "Diagnóstico",
-      "facilitation": "Docente: presenta portada y producto, plantea la pregunta de Laura y recoge dos respuestas. Abre Colab en paralelo.",
-      "scope": "Siete minutos incluyen portada, diagnóstico y preparación.",
+      "facilitation": "Recoge una respuesta individual antes de mostrar opciones. El diagnóstico no se califica: identifica a quién le falta distinguir filas, procesos y contratos.",
+      "scope": "0–7 min. Portada, diagnóstico y apertura del cuaderno. Producto final: ZIP verificado más una defensa con evidencia.",
       "liveCheck": true,
       "visual": [
         "mission",
@@ -64,7 +64,7 @@
       "script": {
         "title": "Plantea el caso",
         "say": "Laura debe explorar contratación pública, no juzgar gasto sin valores contractuales. Hoy construiremos una adquisición verificable. Un proceso es nuestra unidad de observación; no es una factura ni un contrato. Antes de hablar de herramientas, distingamos una pregunta que sí podemos responder de una que requiere otras fuentes. El resultado final contiene datos originales, conteos y un manifiesto. En la portada señalen el recorrido y abran el cuaderno en otra pestaña para evitar interrupciones posteriores. Para la decisión de hoy, una afirmación válida es identificar los procesos de la entidad X dentro del conjunto observado. Una afirmación inválida sería inferir cuánto dinero se adjudicó. La primera utiliza identidad y entidad; la segunda exige el valor y una fuente contractual.",
-        "do": "Pregunta al grupo qué afirmación podría sustentar con 200 procesos. Espera dos respuestas, separa frecuencia de gasto y muestra el producto previsto. La muestra no es representativa de toda la contratación."
+        "do": "Espera 45 segundos en silencio. Escucha dos respuestas. Si se confunde proceso con contrato, dibuja un proceso con dos contratos y pregunta otra vez. No abras todavía el resultado del quiz."
       },
       "cell": "s01-a0"
     }
@@ -115,7 +115,7 @@
     ],
     {
       "phase": "Modelo",
-      "facilitation": "Docente: fija llegada y capacidad, predice primero. Estudiante: calcula cola antes de mover el control. Evidencia: saldo y unidad.",
+      "facilitation": "Predice → simula → explica. Pide una predicción con unidad y una decisión sobre capacidad, no solo elegir un control.",
       "scope": "Compara un pico o caída con el escenario constante; A1.1 en Python queda como ampliación.",
       "liveCheck": false,
       "visual": [
@@ -128,7 +128,7 @@
       "script": {
         "title": "Explica la restricción",
         "say": "Big Data no comienza con un número de filas. Comienza cuando la operación, el ritmo o el volumen desbordan un recurso o un plazo. Si llegan tres mil registros por segundo y solo atendemos mil, se acumulan dos mil por segundo. En un minuto habrá ciento veinte mil pendientes. Cambiemos ahora únicamente la capacidad y anticipemos el resultado antes de mover el control. La capacidad sobrante no genera una cola negativa. En un sistema de producción se observa tanto el rendimiento por segundo como la latencia individual. Una cola grande puede indicar que el servicio es insuficiente. Si las tasas fluctúan, debemos actualizar el saldo por intervalo y conservar la cola anterior; un promedio puede ocultar picos. Si el servicio se interrumpe en el tercio central, los registros siguen llegando y la cola crece. Cuando vuelve, no desaparece mágicamente: debe existir capacidad sobrante. Comparen el pico con el saldo final, porque una cola que termina vacía pudo haber causado retrasos. Expliquen el modelo y qué medirían en producción.",
-        "do": "Verifica llegada, servicio y saldo. Pide identificar si comprar más disco resuelve una cola de CPU. Aclara que el modelo supone tasas constantes y cola inicial vacía."
+        "do": "Mantén el tiempo fijo y cambia solo capacidad. Si confunden cantidad y ritmo, pregunta «¿cuántos en un minuto?»; si aciertan, pídeles un pico que el promedio ocultaría."
       },
       "cell": "Presentación; profundización en el bloque indicado"
     }
@@ -355,7 +355,7 @@
     "05B · Identidad y grano",
     "Una relación uno a muchos cambia la cantidad de filas",
     "El identificador de proceso agrupa contratos. Cada fila contractual es una observación diferente. Contar filas tras una unión no cuenta procesos.",
-    "Aumenta los contratos de P1 y predice qué conteo cambia.",
+    "Predice filas y procesos únicos antes de aumentar los contratos de P1. Explica cuál conteo usarías para contar procesos.",
     "Ejemplo relacional ficticio: el corpus SECOP no contiene los contratos de cada proceso.",
     "grain",
     null,
@@ -396,7 +396,7 @@
     ],
     {
       "phase": "Ejemplo",
-      "facilitation": "Docente: dibuja P1–P3 y sus contratos; estudiante predice filas y únicos, luego verifica con control.",
+      "facilitation": "Evidencia: dos conteos y su denominador. Dibuja P1–P3; deja a cada estudiante marcar qué identidad se conserva.",
       "scope": "Pregunta de comprobación en aula. No ejecutar varios joins ni sumar montos reales.",
       "liveCheck": true,
       "visual": [
@@ -412,7 +412,7 @@
       "script": {
         "title": "Explica el grano",
         "say": "El grano indica qué representa una fila. Tres procesos pueden tener tres contratos distribuidos de forma desigual. Una unión izquierda conserva el proceso sin contrato, y un proceso con dos contratos ocupa dos filas. Por tanto, contar filas después de unir no equivale a contar procesos. Las claves y la cardinalidad deben formar parte del contrato de datos. Si el proceso P1 posee dos contratos y P2 uno, la relación conserva tres contratos, no tres procesos adjudicados. En una unión interna P3 desaparece si no tiene relación. En una unión izquierda se conserva. Antes de unir, registren la cardinalidad que esperan encontrar.",
-        "do": "Aumenta contratos de P1, pide predecir filas y únicos; contrasta unión izquierda e interna. Señala los nulos."
+        "do": "Si confunden los conteos, pide señalar los IDs con el dedo o anotarlos. Si dominan el caso, compara unión izquierda e interna para un proceso sin contrato."
       },
       "cell": "Presentación; profundización en el bloque indicado"
     }
@@ -621,7 +621,7 @@
     "09 · Pandas",
     "De la tabla a una pregunta reproducible",
     "El DataFrame organiza filas y columnas. head permite inspección; shape describe dimensiones; nunique controla identidad; groupby().size() agrega sin inventar montos. Usa el cuaderno para ejecutar el mismo ejercicio en Python.",
-    "Recorre las cinco instrucciones, predice el resultado y activa ambos fallos; ejecuta s01-quality en Python para contrastar.",
+    "Predice cuántos IDs únicos quedarán al duplicar filas. Después cambia N en s01-quality y comprueba la suma de los grupos.",
     "El resultado depende del mismo corpus y selección ordenada.",
     "pandas",
     "N = 80  # cambia a 40 o 120\nmuestra = df.iloc[:N].copy()\nassert muestra.id_proceso.is_unique\nprint(muestra.shape)\nprint(muestra.groupby(\"entidad\", dropna=False).size())",
@@ -662,8 +662,8 @@
     ],
     {
       "phase": "Práctica guiada",
-      "facilitation": "Recorre las cinco instrucciones y dos fallos en la herramienta. Ejecuta s01-quality y contrasta controles.",
-      "scope": "Ejecutar preparación y fuente del itinerario núcleo; si no carga Colab, usar demostración del navegador y registrar pendiente.",
+      "facilitation": "En s01-quality, verifica suma de grupos igual a N y predice el efecto de duplicar filas. Evidencia: una diferencia entre filas e IDs y el denominador declarado.",
+      "scope": "38–45 min. Si Colab no abre, demuestra en navegador y registra acceso pendiente, no ejecución Python. No instales durante la clase.",
       "liveCheck": false,
       "visual": [
         "pandas",
@@ -918,7 +918,7 @@
     "12B · Control de cobertura",
     "¿Cómo detectamos una adquisición incompleta?",
     "La cantidad recibida puede ser correcta y aun así contener duplicados y omisiones. Compara IDs, no solamente filas.",
-    "Cambia el desplazamiento entre páginas. Observa el solapamiento y los registros ausentes.",
+    "Con 4 páginas de 50 y salto 40, predice si 200 filas garantizan cobertura. Comprueba IDs únicos y faltantes; corrige el salto.",
     "Prueba sobre instantánea estática, no sobre API viva.",
     "coverage",
     null,
@@ -959,7 +959,7 @@
     ],
     {
       "phase": "Práctica con ayuda decreciente",
-      "facilitation": "Primero elige el salto y registra si esperas cobertura exacta; comprueba el diagnóstico, corrige a 50 y explica por qué deduplicar no recupera ausentes.",
+      "facilitation": "Primero cubre el resultado. Cada estudiante predice y cita dos controles distintos. Luego prueba su reparación sobre la instantánea.",
       "scope": "Comprobación en aula. A5: ejecutar celda principal; matriz de 24 casos en ampliación.",
       "liveCheck": true,
       "visual": [
@@ -972,7 +972,7 @@
       "script": {
         "title": "Comprueba cobertura",
         "say": "Si usamos límite cincuenta y desplazamiento cuarenta, cuatro solicitudes recuperan doscientas filas pero solo ciento setenta identidades. Hay treinta repeticiones y treinta ausentes. Por tanto, el total de filas no certifica cobertura. Debemos comparar conjuntos esperados y recibidos, y también multiplicidades. Hay tres cantidades distintas: filas recibidas, identidades distintas y universo esperado. Las repeticiones cuentan ocurrencias adicionales de IDs; los faltantes son elementos del conjunto esperado que no aparecen. Si además llegan IDs inesperados, debemos registrarlos por separado y no compensarlos con los faltantes.",
-        "do": "Pide calcular faltantes antes de mostrar resultados. Cambia desplazamiento a cincuenta y comprueba que recupera las 200 identidades."
+        "do": "Si propone deduplicar, pregunta «¿qué ID ausente recuperas así?». Después pide una prueba con salto igual al límite y una explicación de qué cambió en los controles."
       },
       "cell": "s01-pages"
     }
@@ -1094,7 +1094,7 @@
     {
       "phase": "Demostración técnica",
       "facilitation": "Predice si completa la adquisición; usa transitorio con dos y tres intentos y un HTTP 200 inválido. Distingue reintentar y detener.",
-      "scope": "Demostración opcional del docente después de dominar offsets; conservar el simulador para clase si el entorno impide loopback. No exige ejecutar la matriz completa.",
+      "scope": "76–81 min. Ventana recuperable: si faltan evidencias de cobertura, usa estos 5 min para A5 y omite HTTP local. No restes tiempo a A8.",
       "liveCheck": false,
       "visual": [
         "retry",
@@ -1116,7 +1116,7 @@
     "13 · Fragmentar",
     "Leer por fragmentos y reducir resultados",
     "Si el archivo no cabe en memoria, podemos procesar lotes y conservar parciales. Para conteos basta sumar; para medias se combinan suma y cantidad. El promedio de promedios solo coincide si los tamaños son iguales, salvo coincidencias especiales.",
-    "Avanza iteración por iteración, introduce un fallo y explica cómo recuperar la paridad.",
+    "Compara un conteo por bloques con el directo. Provoca un fallo y decide qué conservar o corregir en el acumulador.",
     "El motor local ejecuta ambas rutas y comprueba igualdad; no mide RAM de pandas.",
     "chunks",
     null,
@@ -1157,7 +1157,7 @@
     ],
     {
       "phase": "Práctica guiada",
-      "facilitation": "Avanza iteraciones y muestra un fallo de acumulador; contrasta con s01-chunks.",
+      "facilitation": "Evidencia: igualdad por entidad, no solo del total. Pide una causa del fallo y un ajuste comprobable en s01-diagnostico-codigo.",
       "scope": "A6: ejecuta contar_bloques; verificar suma y paridad. No confundir número de bloques y workers.",
       "liveCheck": false,
       "visual": [
@@ -1170,7 +1170,7 @@
       "script": {
         "title": "Reduce por bloques",
         "say": "Leer por bloques es mantener una porción activa y un estado acumulado. Para contar por entidad, el estado es un mapa de clave a cantidad. Al llegar un bloque, sumamos sus conteos a los anteriores. El tamaño del bloque cambia iteraciones y recursos, no el resultado si universo y operación permanecen iguales. No es lo mismo un bloque que un trabajador de cómputo. Un acumulador pequeño puede permitir procesar más filas que una lectura completa. Pero si tenemos millones de claves distintas, el diccionario también puede crecer. El tamaño de bloque no limita por sí solo toda la memoria. La operación y su estado determinan si la estrategia resulta útil. Avancen hasta la segunda iteración y observen el conteo acumulado por entidad. Si reiniciamos el estado se pierde el resultado de los bloques anteriores; si duplicamos un bloque se infla el conteo; si omitimos el último aparece una diferencia de cobertura. La corrección consiste en respetar las ventanas y conservar el estado. El control independiente permite detectar los tres errores sin conocer previamente todos los conteos.",
-        "do": "Ejecuta contar_bloques en A6; cambia tamaño y compara con conteo directo. Explica que la lista SECOP ya está en memoria; el CSV posterior sí se lee incrementalmente."
+        "do": "Si el total coincide, pregunta si dos claves pueden compensar un error. Contrasta los conteos por entidad; quien termine pronto justifica por qué más bloques no significan más trabajadores."
       },
       "cell": "s01-chunks → s01-diagnostico-codigo"
     }
@@ -1350,7 +1350,7 @@
     {
       "phase": "Práctica de medición",
       "facilitation": "Docente: ejecuta A6 y A6.2, compara 10.000 y 100.000 filas. Estudiante: predice memoria y paridad, registra resultados.",
-      "scope": "Un millón manual opcional, no ejecutar por defecto. Distinguir tiempo y tamaño lógico.",
+      "scope": "94–102 min. Si se necesita recuperar tiempo, conserva una comparación de 10.000 filas y omite la ampliación. El millón no se ejecuta por defecto.",
       "liveCheck": false,
       "visual": [
         "benchmark",
@@ -1372,7 +1372,7 @@
     "16 · Reutilizar el resultado",
     "RAW, derivados y trazabilidad",
     "RAW conserva el dato original recibido. Un derivado registra qué transformación lo generó. El manifiesto guarda fuente, cantidad, esquema y huella. Una huella de consistencia detecta cambios pero no certifica autoría.",
-    "Explora el estado portable local y ejecuta A7: genera snapshot, RAW, derivado y manifiesto; verifica relectura.",
+    "Genera el paquete A7 y vuelve a abrirlo con el verificador. Señala dónde quedan datos, conteos y procedencia.",
     "La selección es un prefijo del corpus. La API contractual sigue siendo una fuente diferente.",
     "export",
     null,
@@ -1413,8 +1413,8 @@
     ],
     {
       "phase": "Producto guiado",
-      "facilitation": "Docente: ejecuta producir y señala los archivos. Estudiante: genera un paquete propio con universo fijo.",
-      "scope": "A7: verificar snapshot, RAW y conteos. Si el notebook falla, no sustituirlo por exportación JS ni acreditar ejecución.",
+      "facilitation": "Evidencia: paquete guiado y salida VERIFICADO al releerlo. Pide localizar qué archivo sostiene cada afirmación; el ZIP se exporta al cerrar.",
+      "scope": "102–110 min. Si Python no está disponible, practica cómo leer los archivos en la demostración, pero marca producto propio pendiente.",
       "liveCheck": false,
       "visual": [
         "files",
@@ -1437,7 +1437,7 @@
     "16B · Auditoría del producto",
     "Un hash no reemplaza el control de identidad",
     "El manifiesto fija fuente, grano, esquema y SHA-256. Se debe comprobar que los bytes y las identidades coincidan tras reabrirlos.",
-    "Compara el mismo contenido, contenido modificado y orden distinto.",
+    "Altera una copia, anticipa qué control fallará y comprueba que el paquete original sigue válido.",
     "Una huella diferente prueba cambio de bytes, no error semántico ni fraude.",
     "manifest",
     null,
@@ -1491,7 +1491,7 @@
       "script": {
         "title": "Audita",
         "say": "Un hash detecta cambios de bytes; no prueba autoría ni veracidad. Si invertimos filas, cambia la serialización aunque las claves y su contenido puedan conservarse. Si modificamos un campo, puede permanecer el mismo ID pero cambia el contenido. Por eso combinamos huellas, identidad, esquema y recálculo del derivado. El verificador debe rechazar paquetes incompletos. El hash es una huella de bytes, no una firma digital. Dos serializaciones distintas del mismo significado pueden producir hashes distintos. La identidad y el recálculo de propiedades lógicas complementan la huella. Almacenar la referencia confiable fuera del producto ayuda a detectar sustituciones coherentes.",
-        "do": "Ejecuta la prueba negativa breve en una copia. Señala que reescribir el hash interno no reemplaza una referencia externa de confianza."
+        "do": "No toques el original. Pide interpretar el mensaje de rechazo sin limitarse a «falló». Solo si queda tiempo, compara huella distinta con error de contenido."
       },
       "cell": "s01-verificacion-negativa"
     }
@@ -1501,7 +1501,7 @@
     "17 · Construir tu propia adquisición",
     "Reto: cambia la decisión, no copies el resultado",
     "Vuelve al banco de datos y elige una escala diferente de la demostración. Predice número de páginas, ejecuta fragmentación, comprueba igualdad y genera estado. Tu trabajo debe contener resultados que puedas explicar.",
-    "Elige N, límite y bloque. Cambia solo límite, luego solo bloque, luego el universo. Completa una reducción y verifica el producto en A8.",
+    "Predice cuatro valores antes de revelar resultados. Completa dos fragmentos de código, cambia una variable por vez y entrega tu evidencia.",
     "No confundir estado JSON de exploración con ZIP Python. La equivalencia se verifica por IDs, conteos y parámetros, no por formato.",
     "challenge",
     null,
@@ -1543,8 +1543,8 @@
     ],
     {
       "phase": "Autonomía",
-      "facilitation": "Estudiante: elige N, límite y bloque; escribe hipótesis; completa acumulador A8.2 y compara cuatro casos A8.3; prepara evidencia A8.4.",
-      "scope": "25 minutos: 4 hipótesis, 8 construcción, 8 pruebas, 5 entrega. Cuatro casos aislados; los dos paquetes A8.1 son referencia guiada.",
+      "facilitation": "4 min hipótesis (A8.1), 8 construcción (A8.2), 8 contraste (A8.3), 5 entrega (A8.4). Conserva el primer intento y registra si necesitó una pista.",
+      "scope": "115–140 min protegidos. Ayuda de acceso no es pista conceptual. El modo demostración o el código resuelto no acreditan autonomía.",
       "liveCheck": false,
       "visual": [
         "challenge",
@@ -1557,7 +1557,7 @@
       "script": {
         "title": "Reto de construcción",
         "say": "Elijan N, límite y bloque. Escriban cuatro predicciones antes de ejecutar. Completen el offset y el acumulador en A8.2; no modifiquen los validadores. Primero prueben con pocos datos. Activen el reto y comparen los cuatro casos de A8.3: base, solo límite, solo bloque y solo universo. Los primeros tres conservan RAW y conteos; el cuarto cambia la selección. Si falla, identifiquen la primera propiedad incumplida. Escriban la bitácora y exporten A8.4. No basta un ZIP técnicamente correcto: deben explicar el mecanismo. Para el primer intento utilicen una lista de cinco observaciones que puedan revisar a mano. Con límite dos deben obtener tres páginas, y con bloque tres deben obtener dos bloques. Después lleven el mismo razonamiento al universo elegido. Si la reducción pierde una clave, revisen cómo inicializan y actualizan el diccionario. Si el offset es incorrecto, impriman las primeras dos ventanas. Al corregir, mantengan las pruebas originales. Registren el intento fallido y expliquen qué aprendieron. El objetivo no es copiar una solución sino construir una función que siga funcionando con parámetros diferentes. No confundan la pantalla con una ejecución de Python. La exportación contiene un plan con cuatro variantes que luego deben contrastar. La predicción puede resultar incorrecta sin que el algoritmo esté defectuoso. Registren la diferencia y expliquen por qué ocurrió. Antes de entregar, comprueben que sus dos funciones superan las pruebas y que la bitácora declara los límites del resultado.",
-        "do": "Reserva 4 min para hipótesis, 8 para construcción, 8 para pruebas y 5 para evidencia. A8.1 son dos casos de referencia; A8.3 son cuatro aislados. No entregar solución antes del intento."
+        "do": "Primero pide localizar la divergencia: ¿páginas o bloques, posición inicial o tamaño final? Si persiste, remite al ejemplo resuelto de A5 o A6 sin completar el código. Anota el nivel de ayuda; compara después las tres configuraciones del mismo universo y la variante que sí lo cambia."
       },
       "cell": "s01-guide-a8-code → s01-construccion-codigo → s01-aislamiento-codigo → s01-evidencia-codigo"
     }
@@ -1567,7 +1567,7 @@
     "18 · Interpretar y defender",
     "Qué sabemos y qué no sabemos",
     "Sabemos cuántos procesos hay en nuestra selección, cómo están representados, qué campos faltan y que el conteo fragmentado coincide. No sabemos el gasto, la representatividad, ni la causalidad. Un sistema grande requiere decisiones basadas en restricciones medidas.",
-    "Resuelve los controles y explica una limitación basada en tu resultado. Si no ejecutaste la API, declara pendiente.",
+    "Defiende un control con una evidencia del paquete y formula una inferencia que esos datos no permiten.",
     "La evidencia de ejecución es distinta de una respuesta conceptual.",
     "quiz",
     [
@@ -1629,7 +1629,7 @@
     ],
     {
       "phase": "Evaluación de transferencia",
-      "facilitation": "Estudiante: explica una evidencia, un error detectado y un límite. Docente: contrasta con criterios formativos.",
+      "facilitation": "Da un minuto para preparar la defensa. Pide señalar archivo o resultado, explicar el mecanismo y enunciar un límite con el mismo criterio para todos.",
       "scope": "Seleccionar dos defensas breves; no convertir en nueva evaluación sumativa. Registrar quién completó de forma autónoma, sin inventar resultados.",
       "liveCheck": false,
       "visual": [
@@ -1642,7 +1642,7 @@
       "script": {
         "title": "Defiende evidencia",
         "say": "Una afirmación válida identifica universo, variable y procedimiento. Puedo decir que una entidad tiene más procesos en este prefijo, pero no que contrató más dinero ni que cometió irregularidades. Si dos estrategias conservan RAW, puedo afirmar equivalencia de esa ejecución, no superioridad universal. Toda defensa debe incluir una limitación observada. Una defensa técnica debe ser breve pero reproducible: identificamos una hipótesis, el control que aplicamos y el resultado. Si otra persona cambia el entorno, el tiempo puede ser distinto; la suma y el conjunto de IDs deben conservarse si los datos y las reglas son iguales.",
-        "do": "Selecciona dos estudiantes para explicar un control y una limitación. Distingue error conceptual de problema técnico."
+        "do": "Recoge dos defensas y comprueba qué evidencia sustenta cada conclusión. Acepta señalar el dato en la salida y explicarlo oralmente; distingue acceso, explicación y ejecución."
       },
       "cell": "s01-ticket-salida"
     }
@@ -1652,7 +1652,7 @@
     "19 · Relevo",
     "Compras Claras v0.1 queda preparado",
     "El futuro diseño de arquitectura recibirá fuente, identidad, esquema, cobertura y restricciones. S01 termina cuando otra persona puede verificar el paquete, no al abrir otra sesión.",
-    "Responde el ticket de salida del final del cuaderno: cobertura, invariancia y límite de interpretación. Muestra el resultado del verificador.",
+    "Entrega el ZIP y demuestra cobertura, qué se conserva al repaginar y qué no se puede inferir.",
     "El paquete releído de A7/A8 es el producto de aprendizaje; el estado portable de navegador es evidencia complementaria, no sustituto.",
     "flow",
     [
@@ -1698,8 +1698,8 @@
     ],
     {
       "phase": "Cierre",
-      "facilitation": "Docente: recoge las tres respuestas del ticket de salida, iniciadas durante la defensa, y la entrega.",
-      "scope": "Cinco minutos de cierre más cinco de defensa. No avanzar a S02.",
+      "facilitation": "Clasifica el resultado: producto verificado, variante sin ayuda, defensa con evidencia. Registra el denominador y los bloqueos; no inferir dominio por abrir el ZIP.",
+      "scope": "145–150 min. Cierra sin avanzar a S02. La nota pedagógica de la clase requiere revisar evidencia real de aula.",
       "liveCheck": true,
       "visual": [
         "handoff",
@@ -1711,7 +1711,7 @@
       "script": {
         "title": "Cierra y enlaza",
         "say": "Hoy construimos una fuente auditable, no un clúster. Para diseñar una arquitectura en la próxima sesión necesitaremos identidad, volumen, tasa, esquema, restricciones y requisitos de respuesta. Algunos son conocidos y otros deben medirse. Respondan el ticket de salida y adjunten el producto con sus hipótesis y resultados. El resultado de hoy nos proporciona un contrato de entrada para la siguiente etapa. La arquitectura no se decide por moda: depende del volumen observado, actualización esperada, operaciones, consistencia y restricciones. Aquello que no conocemos queda explícito como requisito por investigar. Para cerrar, cada persona explica una decisión técnica y una prueba que la respalda. Si un paquete no pasó el control, se registra incompleto y se identifica la primera causa. El siguiente diseño recibirá únicamente hechos comprobados y requisitos pendientes. No usaremos el número de archivos como evidencia de que aprendimos a procesar datos.",
-        "do": "Recoge cobertura, invariancia y límite. Registra pendientes; no certifiques aprendizaje por un botón correcto."
+        "do": "Verifica una respuesta por mecanismo y evidencia, no por palabras clave. Registra resultados agregados, sin nombres ni notas oficiales."
       },
       "cell": "s01-ticket-salida"
     }
