@@ -28,3 +28,19 @@
 .reveal-result{background:white;color:#31537a;border-color:#9db1c3}.prediction button:focus-visible{outline-offset:3px}.didactic-result strong{overflow-wrap:anywhere}
 
 .quiz-explain{font-size:.82em;line-height:1.35;padding:5px 8px}.quiz-explain.good{background:#eef6f5;color:#165b4c}.quiz-explain.retry{background:#fff1df;color:#78372a}.quiz-explain p{margin:3px 0}
+
+/* Proyección: primero ilustración e instrucciones; práctica completa bajo demanda.
+   Un solo desplazamiento vertical, incluso con el panel abierto. */
+.project-activity{margin-top:.7em;border-top:1px solid var(--line);padding-top:.5em}
+.project-activity summary{cursor:pointer;width:fit-content;max-width:100%;padding:7px 10px;color:#142153;background:#ecf4f4;border:1px solid #b6cdcf;border-radius:6px;font-weight:700}
+.project-activity summary:focus-visible{outline:3px solid #d68a21;outline-offset:3px}
+.project-activity[open]>summary{margin-bottom:.8em}
+body .stage,body:not(.read-mode):not(.explore-mode) .stage{width:100%;overflow:visible}
+body:not(.read-mode):not(.explore-mode){display:flex;flex-direction:column;height:auto;min-height:100dvh;overflow:visible}
+#experiment{overflow:visible;max-height:none}
+#experiment .tablewrap,#experiment pre{max-height:none;overflow:visible}
+#experiment th{position:static}
+@media(min-width:761px){
+ body:not(.read-mode):not(.explore-mode) .stage{flex:1 0 auto;min-height:0}
+ body:not(.read-mode):not(.explore-mode) footer{position:sticky}
+}

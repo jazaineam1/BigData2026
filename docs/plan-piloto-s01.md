@@ -41,21 +41,26 @@ Los tiempos son metas del ensayo, no mediciones. El docente usa solo presentaci�
 
 - **Python 3.12.16 / pandas 2.2.3:** ejecuté las 33 celdas en orden con siete rutas: guiada sin plan, autónoma válida, predicción errada, plan de otro universo, JSON inválido, plan en modo guiado y archivo ausente. El ZIP guiado incluye un paquete; cada ruta autónoma de prueba conserva cuatro. Verifiqué también las discrepancias de límite y de bloque. Las seis alteraciones del paquete fueron rechazadas en cada ruta.
 - **Presentación:** recorrí las 26 pantallas, incluida la pausa, en una simulación DOM con el JavaScript real. Probé la predicción incompleta, incorrecta y correcta, el reinicio al cambiar un control, la demostración y la exportación. Importé en Python el JSON producido por la presentación. También verifiqué en Chromium la navegación desde la portada, las predicciones y la descarga del JSON en 360×800, 1366×768 y 1920×1080. La prueba funcional pasó; la exigencia de que todos los paneles quepan sin desplazamiento sigue pendiente: 24 combinaciones pantalla/tamaño, las mismas que antes del cambio. El panel se puede enfocar con el teclado y el modo Explorar muestra la actividad completa. No se comprobó el acceso a Colab con cuenta de estudiante.
-- **Antes de aprobar S01:** verificar Colab con permisos de estudiante y ajustar los paneles que requieren desplazamiento en proyección, sin esconder las instrucciones ni sacrificar legibilidad. Se actualizaron las fuentes y se comprobó que el HTML se regenera. No se cambia el curso oficial.
-- **Ensayo pedagógico:** registrar minutos reales de cada tramo, proporción que genera el producto sin intervención, proporción que completa la variante sin ver la solución y si puede defender un límite. Metas de la auditoría previa: al menos 80 % completa el producto y al menos 70 % completa la variante autónoma. Registrar aparte bloqueos de acceso y errores conceptuales.
+- **Antes de aprobar S01:** verificar acceso y descarga del ZIP en Colab con permisos de estudiante y ejecutar el piloto humano completo. Se actualizaron las fuentes y se comprobó que el HTML se regenera. No se cambia el curso oficial.
+- **Ensayo pedagógico:** registrar minutos reales de cada tramo, producto verificable / quienes iniciaron A7, desglosado por nivel de ayuda. Autonomía = variante completa H0 / quienes iniciaron A8. En el cierre, observar si la defensa cita una salida propia y señala un límite. Metas de la auditoría previa: al menos 80 % completa el producto y al menos 70 % completa la variante autónoma. Registrar aparte bloqueos de acceso y errores conceptuales.
 - **Decisión:** la última evaluación pedagógica documentada sigue en **4,34/5 provisional**. El defecto técnico se corrigió, pero la autonomía y el tiempo todavía no se han observado. Reaplicar la misma rúbrica con el ensayo, sin cambiar sus pesos. S02 solo se abre si S01 obtiene **4,50/5 o más**.
 
 **Entrada local:** desde el repositorio ejecuta `python -m http.server 8000` y abre `http://localhost:8000/revision/`. El cuaderno de la rama alternativa es `revision/s01-laboratorio.ipynb`.
 
 ## Registro del piloto (a diligenciar, no resultados)
 
-| Bloque | Minutos previstos | Minutos reales | Estudiantes que terminaron sin ayuda | Bloqueo técnico | Error conceptual observado | Ajuste |
-|---|---:|---:|---:|---|---|---|
-| A7, producto guiado | 13 | | | | | |
-| A8, reto autónomo | 25 | | | | | |
-| Defensa y cierre | 10 | | | | | |
+Usa minutos transcurridos desde el inicio. Registra H0 = sin pista conceptual, H1 = pista, H2 = procedimiento mostrado. El apoyo técnico no cambia por sí solo el nivel conceptual.
 
-Registrar cuántos estudiantes iniciaron cada bloque para que los porcentajes tengan denominador. No incluir nombres ni notas. Si la siguiente evaluación queda por debajo de 4,50, repetir S01 tras el ajuste sin iniciar S02.
+| Tramo y criterio observable | Ventana meta | Inicio real | Fin real | Iniciaron | Lograron | H0 / H1 / H2 entre quienes lograron | Bloqueos de acceso | Error conceptual / ajuste |
+|---|---|---|---|---|---|---|---|---|
+| A7 · ZIP guiado verificado | 102–115 | | | | | | | |
+| A8.1 · Cuatro hipótesis antes de revelar resultados | 115–119 | | | | | | | |
+| A8.2 · Reducción y paginación verificadas por separado | 119–127 | | | | | | | |
+| A8.3 · Cuatro configuraciones; separa cambios de límites y universo | 127–135 | | | | | | | |
+| A8.4 · ZIP propio, generado y descargado | 135–140 | | | | | | | |
+| Defensa · Cita una salida propia y señala qué no demuestra | 140–150 | | | | | | | |
+
+**Resumen A8:** iniciaron ___; completaron las cuatro fases en H0 ___; bloqueos de acceso que impidieron completarlo ___. No sumes H0 de distintas fases: cuenta solo a quienes completaron todas en H0. Si el denominador es cero, registra «no aplica». Conserva agregados sin nombres ni notas. Si la evaluación queda debajo de 4,50, ajusta y repite S01 sin iniciar S02.
 
 ## Comandos de verificación
 
@@ -66,3 +71,7 @@ python utils/validar_s01_revision.py --browser-interaction
 # Control más estricto: no debe requerir desplazamiento interno en proyección.
 python utils/validar_s01_revision.py --browser
 ```
+
+### Durante la proyección
+
+En pantalla grande, expón primero la tarea y la ilustración. Abre **Abrir actividad** cuando el grupo haya hecho su predicción; el panel se despliega en la misma página. En una secuencia de prácticas, **Explorar** mantiene las actividades abiertas al cambiar de diapositiva. En móvil, la actividad se abre al entrar. Para volver al silencio de la predicción, cierra la actividad sin cambiar de diapositiva: el intento se conserva.

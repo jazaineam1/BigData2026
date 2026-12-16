@@ -99,11 +99,10 @@ if args.browser or args.browser_interaction:
     Thread(target=server.serve_forever, daemon=True).start()
     base_url = f'http://127.0.0.1:{server.server_port}/revision/'
     failures = []
-    scroll_panels = []
     with sync_playwright() as p:
         chromium = os.environ.get("S01_CHROMIUM") or shutil.which("chromium") or shutil.which("google-chrome")
         browser = p.chromium.launch(executable_path=chromium, headless=True) if chromium else p.chromium.launch(headless=True)
-        for width,height in [(1366,768),(1920,1080),(360,800)]:
+        for width,height in [(1280,720),(1366,768),(1920,1080),(360,800)]:
             page=browser.new_page(viewport={"width":width,"height":height})
             errors=[]
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -126,22 +125,31 @@ if args.browser or args.browser_interaction:
                 assert page.locator("#heading").inner_text()==s[2]
                 assert page.locator("#experiment .diagram svg[role=img]").count()==1
                 assert page.locator("#experiment .diagram figcaption").inner_text()==s[12]["visual"][1]
-                if width>760:
-                    dims=page.evaluate("({h:document.documentElement.scrollHeight,v:innerHeight,visual:document.querySelector('.visual').scrollHeight,client:document.querySelector('.visual').clientHeight})")
-                    if dims["h"]>dims["v"]+2:
-                        failures.append({"viewport":[width,height],"slide":i+1,"overflow":dims})
-                    if dims["visual"]>dims["client"]+2:
-                        panel=page.locator("#experiment")
-                        panel.focus()
-                        assert panel.evaluate("(e) => document.activeElement === e")
-                        assert panel.evaluate("(e) => {e.scrollTop=9999; return e.scrollTop > 0;}")
-                        scroll_panels.append({"viewport":[width,height],"slide":i+1,"scroll_interno":dims})
-                        panel.evaluate("(e) => {e.scrollTop=0;}")
-                        if not args.browser_interaction or args.browser:
-                            failures.append(scroll_panels[-1])
-                else:
-                    if page.evaluate("document.documentElement.scrollWidth > innerWidth+2"):
-                        failures.append({"viewport":[width,height],"slide":i+1,"horizontal_overflow":True})
+                actividad = page.locator("#experiment details.project-activity")
+                resumen = actividad.locator("summary")
+                esperado_abierto = width <= 760
+                assert actividad.evaluate("e => e.open") == esperado_abierto
+                if width > 760:
+                    dimensiones = page.evaluate("""() => ({
+                        h: document.documentElement.scrollHeight, v: innerHeight,
+                        pie: document.querySelector("footer").getBoundingClientRect().top,
+                        actividad: document.querySelector(".project-activity summary").getBoundingClientRect().bottom
+                    })""")
+                    if dimensiones["h"] > dimensiones["v"] + 2 or dimensiones["actividad"] > dimensiones["pie"] + 2:
+                        failures.append({"viewport":[width,height],"slide":i+1,"projection":dimensiones})
+                    resumen.focus()
+                    page.keyboard.press("Enter")
+                    assert actividad.evaluate("e => e.open")
+                nested = page.locator("#experiment").evaluate("""e => [e, ...e.querySelectorAll(".tablewrap, pre")].filter(
+                    el => el.scrollHeight > el.clientHeight + 2 && ["auto","scroll"].includes(getComputedStyle(el).overflowY)
+                ).length""")
+                if nested:
+                    failures.append({"viewport":[width,height],"slide":i+1,"internal_scroll":nested})
+                if page.evaluate("document.documentElement.scrollWidth > innerWidth+2"):
+                    failures.append({"viewport":[width,height],"slide":i+1,"horizontal_overflow":True})
+                if width > 760:
+                    page.keyboard.press("Space")
+                    assert not actividad.evaluate("e => e.open")
                 if s[10] if len(s)>10 else False:
                     page.locator("#checkToggle").click()
                     select=page.locator("#quickCheck .checkpanel select")
@@ -155,17 +163,28 @@ if args.browser or args.browser_interaction:
             indice = next(i for i, slide in enumerate(slides) if slide[6]=="challenge")
             page.locator("#jump").select_option(str(indice))
             reto = page.locator("#experiment")
+            if width > 760:
+                page.locator("#exploreToggle").click()
+                assert reto.locator(".project-activity").evaluate("e => e.open")
             exportar = reto.get_by_role("button", name="Exportar planificación de A8")
             verificar = reto.get_by_role("button", name="Comprobar mis cuatro predicciones")
             assert not exportar.is_visible()
             verificar.click()
             assert "Completa los cuatro" in reto.inner_text()
-            entradas = reto.locator("input[type=number]")
+            entradas = reto.locator(".output input[type=number]")
             for field, value in zip(entradas.all(), ("4","21","9","1")):
                 field.fill(value)
             verificar.click()
             assert "3/4 predicciones compatibles" in reto.inner_text()
             assert "predijiste 4, resultado 5" in reto.inner_text()
+            detalle = reto.locator(".project-activity")
+            pestana = detalle.locator("summary")
+            pestana.click()
+            assert not detalle.evaluate("e => e.open")
+            pestana.focus()
+            page.keyboard.press("Enter")
+            assert detalle.evaluate("e => e.open")
+            assert entradas.nth(0).input_value() == "4"
             entradas.nth(0).fill("5")
             verificar.click()
             assert "4/4 predicciones compatibles" in reto.inner_text()
@@ -176,10 +195,51 @@ if args.browser or args.browser_interaction:
             assert plan["schema"]=="s01-plan-v1" and len(plan["cases"])==4
             base=plan["cases"][0]
             assert tuple(base[k] for k in ("N","L","C","pages","lastPage","blocks","lastBlock"))==(137,29,17,5,21,9,1)
-            reto.locator('input[type=range]').nth(0).evaluate("(e) => {e.value = 138; e.dispatchEvent(new Event('input', {bubbles:true}));}")
-            assert entradas.nth(0).input_value()=="" and not exportar.is_visible()
+            editor = reto.locator("form")
+            numeros = editor.locator('input[type=number]')
+            aplicar = reto.get_by_role("button", name="Aplicar caso")
+            cancelar = reto.get_by_role("button", name="Volver al caso aplicado")
+            assert not reto.locator('input[type=range]').count()
+            assert aplicar.is_disabled()
+            numeros.nth(0).fill("200")
+            aplicar.click()
+            assert numeros.nth(0).get_attribute("aria-invalid") == "true"
+            assert "escribe un entero de 41 a 199" in editor.inner_text()
+            assert entradas.nth(0).input_value() == "5"
+            assert exportar.is_disabled()
+            cancelar.click()
+            assert numeros.nth(0).input_value() == "137"
+            assert entradas.nth(0).input_value() == "5" and exportar.is_enabled()
+            for field, value in zip(numeros.all(), ("84","21","14"), strict=True):
+                field.fill(value)
+            aplicar.focus()
+            page.keyboard.press("Enter")
+            assert entradas.nth(0).evaluate("e => e === document.activeElement")
+            assert entradas.nth(0).input_value() == "" and not exportar.is_visible()
+            for field, value in zip(entradas.all(), ("4","21","6","14"), strict=True):
+                field.fill(value)
+            verificar.click()
+            assert "4/4 predicciones compatibles" in reto.inner_text()
+            numeros.nth(0).fill("85")
+            assert verificar.is_disabled() and exportar.is_disabled()
+            cancelar.click()
+            assert numeros.nth(0).input_value() == "84"
+            assert [campo.input_value() for campo in entradas.all()] == ["4","21","6","14"]
+            numeros.nth(0).fill("85")
+            aplicar.click()
+            assert all(campo.input_value() == "" for campo in entradas.all())
+            assert not exportar.is_visible()
             reto.get_by_role("button",name="Ver ejemplo sin evaluar").click()
+            with page.expect_download() as plan_nuevo_capturado:
+                exportar.click()
+            plan_nuevo = read(Path(plan_nuevo_capturado.value.path()))
+            nuevo = plan_nuevo["cases"][0]
+            assert tuple(nuevo[k] for k in ("N","L","C","pages","lastPage","blocks","lastBlock")) == (85,21,14,5,1,7,1)
             assert "no se registra un acierto" in reto.inner_text() and exportar.is_visible()
+            page.locator("#routeToggle").click()
+            with page.expect_download() as enlace_ruta:
+                page.locator("#classRoute").get_by_role("link", name="Descargar cuaderno de esta versión").click()
+            assert enlace_ruta.value.path().read_bytes() == (REV / "s01-laboratorio.ipynb").read_bytes()
             if errors: failures.extend({"viewport":[width,height],"error":e} for e in errors)
             page.close()
         browser.close()
@@ -188,6 +248,4 @@ if args.browser or args.browser_interaction:
     if failures:
         print(json.dumps(failures,ensure_ascii=False,indent=2))
         raise SystemExit("QA visual no aprobada; resolver desbordamientos/errores antes de certificar.")
-    if scroll_panels:
-        print(f"{len(scroll_panels)} combinaciones requieren desplazamiento interno accesible. No certifica ajuste de proyección.")
-    print("OK navegador real: tres tamaños, navegación, A8 y descarga. Falta ensayo humano.")
+    print("OK navegador real: 26 pantallas en cuatro tamaños, sin scroll interno, A8 y descargas correctas. Falta ensayo humano.")

@@ -99,3 +99,7 @@ Prueba Python local de referencia con funciones copiadas y fixture sintético de
 | Viabilidad temporal | 2.5 | 5% |
  
 **Nota provisional 3.95/5; NO APROBADA.** Conteo léxico depurado 42549; 0 pares señalados por cribado, revisión semántica pendiente. Permanecen bloqueadas las puertas de ejecución exacta, navegador real, ensayo de aula y observación de autonomía. No se avanza S02. main 9876871419dca42e6a3d50bf5f2524a94e399a5a.
+
+## Evidencia más reciente · iteración local 04 (16 de diciembre de 2026)
+
+La [bitácora de iteración](ciclo-mejora-pedagogica.md#iteración-local-04--escribir-el-caso-a8-y-corregir-el-ticket) registra controles numéricos explícitos y recuperación de predicciones de A8, pistas por campo del ticket, núcleo Python reproducido y 104 recorridos pantalla/tamaño en Chromium. No se trata de una prueba en Android real ni de un piloto. **Nota 4,34/5 provisional; S01 no aprobada y S02 bloqueada.** Siguen pendientes la revisión semántica, el acceso con cuenta estudiantil en Colab y el ensayo de 150 minutos con observación de autonomía.

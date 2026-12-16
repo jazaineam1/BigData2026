@@ -28,3 +28,27 @@ La simulación estudiantil reprodujo la ruta de 200 procesos y 51 entidades, con
 - Regresión del estudiante: 4/4 en división exacta, ambos diagnósticos visibles cuando fallan, avance de una tarea mientras falla la otra, cuatro paquetes íntegros al corregir las dos. Se rechaza texto libre (incluido un punto), booleanos y enteros fuera de rango; el ticket registrado nunca aprueba la defensa.
 - Chromium, desde la portada servida por HTTP local: navegación, A8 y descarga del cuaderno con igualdad byte a byte en 360×800, 1366×768 y 1920×1080. Quedan 24 combinaciones diapositiva/tamaño con desplazamiento interno en los paneles de proyección; la navegación por teclado de esos paneles pasó. No se certifica ajuste de proyección.
 - Pendientes: prueba con cuenta de estudiante en Colab y piloto humano. No se elevó la nota ni se abrió S02.
+
+## Iteración 2: proyección de S01
+
+- En escritorio se ve primero la ilustración, la tarea y su límite. **Abrir actividad** expande el experimento en la misma diapositiva. **Explorar** deja abiertas las actividades al navegar. En móvil la actividad está abierta de entrada; sus controles siguen disponibles sin entrar a un modo adicional.
+- Al expandir, el documento desplaza la actividad completa. Las tablas y el código no tienen un segundo desplazamiento vertical. No se reduce la tipografía para forzar el ajuste. La ruta de aula descarga el cuaderno de esta versión en vez de enviar a un Colab genérico sin mostrar cuál archivo usar.
+- El criterio de esta vuelta es comprobable: ajustar la vista inicial de las 26 pantallas a 1280×720, 1366×768 y 1920×1080; abrir y cerrar con teclado; comprobar las actividades expandidas y el ancho a 360×800; ejecutar A8 y descargar el cuaderno exacto. No se afirma que todas las actividades desplegadas quepan en una sola pantalla.
+- El siguiente control sigue siendo real: acceso en Colab con permisos equivalentes a estudiante y ensayo humano según el plan de 150 minutos. No se altera el resultado provisional ni se inicia S02.
+
+**Resultado:** Chromium aprobó los 78 recorridos de proyección (26 pantallas × tres tamaños de escritorio) y las 26 pantallas a 360×800. Al abrir las actividades no aparece desplazamiento vertical interno. A8 conserva sus predicciones al cerrar y reabrir, y la descarga del cuaderno desde la ruta de aula coincide byte a byte con el archivo de la versión. La versión anterior tenía 24 combinaciones con desplazamiento interno en los dos tamaños de escritorio medidos entonces. El ensayo del proyector físico y la usabilidad del grupo no se dan por verificados.
+
+## Iteración local 03 · reanudación, descarga y evidencia docente
+
+- Al reejecutar A8.1 se descartan los controles de la configuración anterior. Se reprodujo el fallo con una variante completa de 84 procesos y una nueva de 85 sin reejecutar los pasos intermedios. Antes se mezclaban evidencias; ahora se conserva el ZIP anterior y la nueva salida queda guiada hasta completar A8.2 y A8.3. La recuperación también indica qué paso falta.
+- A8.4 incorpora una descarga voluntaria del ZIP verificado y una ruta para Jupyter. Se comprobó el archivo local y se simuló la llamada de descarga de Colab; esto no sustituye una prueba con cuenta institucional.
+- El registro docente separa minutos reales, logros y apoyos de cada fase del reto. Mantiene las metas, la rúbrica, la nota provisional de 4,34/5 y el bloqueo de S02. No se añadió un recurso de estudiante.
+
+## Iteración local 04 · escribir el caso A8 y corregir el ticket
+
+- **Recorrido de estudiante simulado.** El deslizador de N ofrecía 159 posiciones y cambiarlo reconstruía el formulario. En la diapositiva 17 se introducen N, límite y bloque como enteros; el caso y las predicciones anteriores se conservan hasta pulsar **Aplicar caso**. **Volver al caso aplicado** conserva también la retroalimentación anterior. Con cambios pendientes no se puede comprobar o exportar el caso equivocado; los valores fuera de rango se explican sin borrar el trabajo.
+- **Revisión pedagógica simulada.** En A8.4 cada campo del ticket queda pendiente, coincide o requiere revisión. Una respuesta incorrecta muestra una pista, no la solución. El ZIP conserva el diagnóstico, no otorga nota, y mantiene la defensa pendiente. El curso conserva sus dos recursos y no cambia la rúbrica.
+
+**Evidencia:** las 26 pantallas pasaron en Chromium en cuatro tamaños (360×800, 1280×720, 1366×768 y 1920×1080) sin scroll vertical interno. En cada tamaño se probó escribir 84/21/14 y obtener 4/4, preservar esas predicciones al cancelar el cambio a 85, iniciar un intento vacío al aplicar y verificar que el JSON exportado reflejara 85. También se comprobó el error para N=200, la operación por teclado y la descarga del cuaderno idéntica al archivo de esta versión. El núcleo exacto del cuaderno y tres configuraciones de QA pasaron en Python local, sin consulta viva; se verificaron los estados del ticket en los ZIP y que no certifiquen aprendizaje.
+
+**Puerta:** 4,34/5 provisional. No se verificó un dispositivo Android real, permisos institucionales en Colab, revisión editorial semántica ni ensayo humano de 150 minutos. S02 sigue bloqueada. Nada se publicó.
