@@ -12,21 +12,23 @@
     "autonomy_observed": false,
     "lexical_word_threshold_met": true,
     "rehearsal_159_verified": false,
-    "python_direct_full_verified": true
+    "python_direct_full_verified": true,
+    "ipython_inprocess_verified": true,
+    "colab_student_verified": false
   },
   "word_count": {
-    "reading_gross": 8601,
-    "chapters_gross": 17510,
-    "notebook_markdown_gross": 15621,
+    "reading_gross": 8561,
+    "chapters_gross": 17513,
+    "notebook_markdown_gross": 15820,
     "formative_gross": 2367,
-    "total_gross": 44099,
+    "total_gross": 44261,
     "required_eligible": 40000,
-    "lexical_exact_dedup": 43764,
+    "lexical_exact_dedup": 43915,
     "near_matches": 0,
     "eligible_verified": null,
     "editorial_review_pending": true,
-    "teacher_notes_words": 3626,
-    "teacher_spoken_words": 3006
+    "teacher_notes_words": 3611,
+    "teacher_spoken_words": 2980
   },
   "rubric": [
     {
@@ -45,7 +47,7 @@
       "dimension": "Práctica auténtica y reproducibilidad",
       "weight": 20,
       "score": 4,
-      "evidence": "Pruebas JavaScript sobre HTML exacto y referencias Python previas; nuevos diagnósticos Python no ejecutados en el notebook exacto."
+      "evidence": "Python directo e IPython en proceso verificados. Pendiente ejecución en Colab con cuenta estudiantil."
     },
     {
       "dimension": "Alineación y transferencia",
@@ -251,7 +253,7 @@
       "code": 35,
       "python_direct": true,
       "jupyter_kernel": "blocked",
-      "colab": "pending",
+      "colab": "apertura pública comprobada en versión previa, ejecución estudiantil pendiente",
       "chromium": [
         "360x800",
         "1280x720",
@@ -265,7 +267,10 @@
         105,
         126
       ],
-      "human_trial": false
+      "human_trial": false,
+      "ipython_in_process": "35/35",
+      "pilot_form": "datos ficticios, 360x800 y 1280x720",
+      "entity_swap_mismatches": 2
     }
   },
   "pedagogical_design": {
@@ -280,8 +285,8 @@
     "core_contiguous": true,
     "full_run_order": "núcleo, luego apéndice",
     "http_not_required_for_core": true,
-    "teacher_notes_words": 3626,
-    "teacher_spoken_words": 3006,
+    "teacher_notes_words": 3611,
+    "teacher_spoken_words": 2980,
     "illustrated_teaching_slides": 25,
     "cover": true,
     "diagnostic_tools": 21,

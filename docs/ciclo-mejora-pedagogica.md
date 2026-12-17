@@ -67,3 +67,25 @@ La regresión reproduce el problema de descarga sobre la iteración 04 y prueba 
 Se incorpora la iteración 05. Se enlazan la votación de apertura, el control de cobertura y A8.5. Se corrigieron la portada en proyección y el área de activación de los enlaces. La duración consta en el [plan](S01_plan_159min.md).
 
 Se ejecutaron las 35 celdas de código en Python directo. Se verificaron el ZIP, la integridad, la vigencia y las variantes 83, 84, 85, 105 y 126. El navegador Chromium recorrió 26 pantallas en cuatro tamaños, comprobaciones, descargas y cambios de caso. El entorno bloqueó el arranque de un núcleo Jupyter separado. No se probó Colab con cuenta de estudiante. La duración y el aprendizaje aún deben observarse.
+
+## Iteración 07 · Qué puede ocultar un total correcto
+
+**Problema observado.** La apertura de Colab obligaba a subir un archivo a mano. En A8, el apéndice aún pedía una pregunta abierta y una ficha adicional, incompatibles con los cuatro números de la bitácora. En A7 se podía comparar el orden y cambiar un campo, pero faltaba un caso de contenido incorrecto con idénticas distribuciones.
+
+**Intervención.** Se añadió acceso directo a la rama en Colab con descarga de respaldo. En 16B y A7 se intercambian dos entidades en una copia de tres procesos. Se conservan frecuencias de ID y totales por entidad. Dos pares son incorrectos. El caso de orden invertido separa esa discrepancia del cambio de serialización. Se aclaró la diferencia entre conexión para Colab y lectura del corpus incorporado. El apéndice vuelve a usar la bitácora de A8.4. El plan incluye un registro docente local con exportación agregada, sin nombres.
+
+**Revisión editorial.** Entre 386 bloques de 40 palabras o más se comparó el vocabulario mediante similitud coseno de TF-IDF de palabras y pares de palabras, con frecuencia sublineal y frecuencia documental máxima de 0,4. Se revisaron los pares más cercanos. En 12C la ampliación repetía el ejemplo de inserción. Se sustituyó por una eliminación que causa pérdida sin duplicados. En 05B se mantiene la relación con el ejercicio pandas para contrastar la predicción manual con el código. La similitud máxima final fue aproximadamente 0,32. Este análisis interno y las 43.915 palabras tras depuración léxica no prueban originalidad semántica ni autoría.
+
+**Pruebas locales.** El cuaderno se ejecutó en Python directo y en un núcleo IPython en proceso con 35 celdas de código. Chromium verificó 26 pantallas en cuatro tamaños, las cuatro variaciones de 16B y A8. La prueba del registro utilizó datos ficticios, revisó casos sin participantes, denominadores, tiempos y JSON. La apertura pública en Colab se comprobó antes de la actualización. Faltan ejecución con permisos estudiantiles, revisión editorial integral y ensayo real. La valoración anterior sigue provisional.
+
+Comandos desde la raíz del repositorio con Python 3.11 o superior, dependencias del curso, ipykernel, nbformat, nbclient y Playwright con Chromium disponible. Si hace falta, indicar la ruta de Chromium mediante S01_CHROMIUM.
+
+```bash
+node utils/build_s01_revision.js --check
+node utils/audit_s01_words.js
+python utils/validar_s01_revision.py --execute --direct
+python utils/probar_s01_kernel.py
+python utils/probar_s01_iteracion.py
+python utils/validar_s01_revision.py --browser
+python utils/probar_piloto_s01.py
+```

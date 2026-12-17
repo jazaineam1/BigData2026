@@ -66,3 +66,5 @@ body:not(.read-mode):not(.explore-mode){display:flex;flex-direction:column;heigh
  .cover-stats span{padding:6px 8px}
  .cover-stats{gap:6px}
 }
+
+.cotejo-s01>div{padding:10px 14px;border-left:4px solid #a64122;background:#fff5e9;color:#17283b;margin:8px 0;overflow-wrap:anywhere}.cotejo-s01>div p{margin:4px 0;font-size:.92em}

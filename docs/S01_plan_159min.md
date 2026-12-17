@@ -7,9 +7,13 @@ Plan docente · 159 minutos · Iteración 06 · 17 de diciembre de 2026
 
 **Dos recursos para el grupo.** Abrir la [presentación](../revision/s01.html#portada) y descargar el [cuaderno](../revision/s01-laboratorio.ipynb) de la misma versión. El apéndice amplía la teoría y las pruebas. En clase detenerse en A8.5. Las guías y los validadores son para el docente.
 
+## Instrumento para el ensayo
+
+El docente abre [S01_piloto_159.html](S01_piloto_159.html) localmente en su navegador. Registra cantidades agregadas y minutos reales sin nombres. Para conservar el trabajo, descarga el JSON antes de cerrar la pestaña. El instrumento funciona sin servidor. No agrega un recurso al recorrido del estudiante.
+
 ## 1. Preparar el inicio
 
-Antes de clase, abrir la presentación sin iniciar sesión. Probar en Colab con una cuenta equivalente a la del estudiante y ejecutar la ruta guiada en CPU. Si falla el acceso, usar la actividad de la presentación para contrastar las predicciones y dejar pendiente la evidencia Python. No contar la incidencia como error conceptual. Mantener cerrados los resultados de referencia hasta recoger la primera decisión.
+El [cuaderno de la rama en Colab](https://colab.research.google.com/github/jazaineam1/BigData2026/blob/mejora-pedagogica-integral/revision/s01-laboratorio.ipynb) se abre directamente. Si se usa el ZIP de una versión anterior, cargar el cuaderno de ese mismo ZIP. Antes de clase, abrir la presentación sin iniciar sesión. Probar en Colab con una cuenta equivalente a la del estudiante y ejecutar la ruta guiada en CPU. Si falla el acceso, usar la actividad de la presentación para contrastar las predicciones y dejar pendiente la evidencia Python. No contar la incidencia como error conceptual. Mantener cerrados los resultados de referencia hasta recoger la primera decisión.
 
 **Primera intervención.** «Es jueves. Laura tiene cuatro páginas de 50 filas y debe informar sobre 200 procesos. ¿Quién publicaría ya? ¿Quién comprobaría algo más? Si hoy solo pudieran pedir una columna para comprobarlo, ¿cuál pedirían?»
 
@@ -31,6 +35,10 @@ Recoger tres elecciones posibles, publicar, solicitar más filas o verificar ide
 | 154–159 | Repetir el voto inicial y entregar el esquema de relevo. | Identifica la fuente, unidad de análisis, cobertura y frecuencia desconocida. |
 
 Si se retrasa el grupo, sustituir la ampliación HTTP por un caso breve. Proteger el descanso, el ensayo autónomo y la defensa. La duración está presupuestada. Hace falta medirla en aula.
+
+### Minutos 110–115 · El falso positivo de los totales
+
+Pide una predicción durante un minuto. Dedica dos minutos a comparar «Intercambiar entidades» e «Invertir orden» en 16B. En un minuto, localiza en A7 los procesos CO1.REQ.10017413 y CO1.REQ.10021334. El último minuto se usa para decidir qué publicar. Ambas alteraciones cambian la serialización. Solo el cruce cambia las asociaciones. Conserva las asignaciones originales y usa exclusivamente copias para el ejercicio.
 
 ## 3. Resolver la dificultad en el punto exacto
 

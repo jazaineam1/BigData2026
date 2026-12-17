@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S01 · Registro del piloto docente</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1080px;padding:24px 16px 60px;background:#f4f7fa;color:#142b46;font:16px/1.5 system-ui,sans-serif}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:10px 0}h2{font-size:21px}b,small{color:#006864}section,header{background:white;padding:20px;margin:12px 0;border:1px solid #d5e2eb;border-radius:14px}header{border-top:6px solid #007872}input,button{padding:7px;border:1px solid #879fb2;border-radius:6px;font:inherit;width:5.8em}button{width:auto;background:#075954;color:white;font-weight:bold;padding:12px;cursor:pointer}button:disabled{background:#607485;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #b34413}label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e6edf1;padding:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px}.grid section{margin:0}output{display:block;font-size:1.05rem;font-weight:700;color:#00625c;padding:10px 0}.bad{color:#963719}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px 4px;border-bottom:1px solid #dbe5ea}td input{width:4.6em}.wrap{overflow-x:auto}p{margin:10px 0}small{font-size:14px}input:invalid{border-color:#ad3511}@media(max-width:550px){body{padding:8px}section,header{padding:13px}.wrap{font-size:14px}}@media print{body{padding:0}button{display:none}tr,.grid section{break-inside:avoid}}
+</style>
+<header><b>BIG DATA · S01 &nbsp; / &nbsp; SOLO DOCENTE</b><h1>¿Pudieron comprobarlo por su cuenta?</h1>
+<p>Registra cantidades, sin nombres. Cada persona cuenta una vez por bloque. Deja en blanco lo que aún no mediste. Escribe 0 cuando comprobaste que no hubo casos.</p>
+<label>Asistentes <input id="grupo" type="number" min="0" step="1"></label>
+<small>Los datos se quedan en esta pestaña hasta que descargues el registro. Al recargar se pierden. No se envía información ni se cambia ninguna calificación.</small></header>
+<div class="grid" id="paneles"></div>
+<section><h2>Tiempo efectivo en minutos</h2><p>Usa el inicio de la clase como minuto 0. Registra los minutos transcurridos al iniciar y terminar cada actividad. Incluye interrupciones dentro del tramo en que ocurrieron.</p>
+<div class="wrap"><table><thead><tr><th>Tramo</th><th>Plan</th><th>Inicio</th><th>Fin</th><th>Real</th></tr></thead><tbody id="tiempos"></tbody></table></div><output id="duracion" aria-live="polite"></output></section>
+<section><h2>Decisión docente</h2><p id="aviso" role="status"></p><button id="guardar">Descargar registro JSON</button> <button onclick="window.print()">Imprimir</button><p>Las metas orientan la revisión. Aun si se cumplen, verifica la calidad de las explicaciones, el acceso, la evidencia de aula y la rúbrica antes de pasar a S02.</p></section>
+<script>
+const el=id=>document.getElementById(id);
+const fases=[
+ ["A7 · Producto","Cuenta el paquete abierto y verificado, aunque la descarga al dispositivo falle.",[["ini","Iniciaron A7"],["ok","Paquete verificado"],["acceso","Bloqueo técnico entre quienes iniciaron"]]],
+ ["A8 · Autonomía","Registra el mayor apoyo conceptual que recibió cada persona a lo largo de A8.1–A8.4. Quien recibió solo soporte técnico puede estar en H0.",[["ini","Iniciaron A8"],["h0","Completaron sin pista · H0"],["h1","Con pista conceptual · H1"],["h2","Con procedimiento mostrado · H2"],["acceso","Bloqueo técnico entre quienes iniciaron"]]],
+ ["Cierre · Transferencia","En A8.5, comprobar si detectaron el archivo anterior y el ID perdido. En la defensa exigir una evidencia y un límite.",[["ini","Iniciaron A8.5"],["ok","Detectaron ambos fallos"],["def","Iniciaron defensa"],["sust","Defensa sustentada"]]]
+];
+const tramos=[["Fundamentos",28],["Exploración",20],["Pausa",10],["Adquisición",23],["Reducción",21],["A7",13],["A8.1",4],["A8.2",8],["A8.3",8],["A8.4",5],["A8.5",9],["Defensa",5],["Relevo",5]];
+const campo=(id,t)=>'<input type="number" step="1" min="0" id="'+id+'" aria-label="'+t+'">';
+el('paneles').innerHTML=fases.map(([titulo,nota,items],i)=>'<section><h2>'+titulo+'</h2><p>'+nota+'</p>'+items.map(([k,t])=>'<label>'+t+campo(i+k,t)+'</label>').join('')+'<output aria-live="polite" id="r'+i+'"></output></section>').join('');
+let min=0;
+el('tiempos').innerHTML=tramos.map(([t,d],i)=>{let a=min;min+=d;return '<tr><td>'+t+'</td><td>'+a+'–'+min+'</td><td>'+campo("a"+i,"Inicio "+t)+'</td><td>'+campo("b"+i,"Fin "+t)+'</td><td id="d'+i+'">—</td></tr>'}).join('');
+const val=id=>el(id).value===""?null:el(id).valueAsNumber;
+function calcular(){
+ const asistentes=val("grupo"),errores=[],observaciones=[];
+ const ratio=(a,b)=>a===null||b===null||!b?null:100*a/b;
+ const completos=[...document.querySelectorAll("input")].every(e=>e.value!=="");
+ if([...document.querySelectorAll("input")].some(e=>!e.validity.valid||e.value!==""&&!Number.isSafeInteger(e.valueAsNumber)))errores.push("Usa enteros no negativos.");
+ fases.forEach(([nombre,_,campos],i)=>{
+  const r=Object.fromEntries(campos.map(([k])=>[k,val(i+k)])),n=r.ini;
+  const logros=i===1?[r.h0,r.h1,r.h2]:[r.ok], suma=logros.reduce((a,b)=>a+(b??0),0);
+  let mal=asistentes!==null&&Object.values(r).some(v=>v!==null&&v>asistentes)||n!==null&&(suma>n||(r.acceso??0)>n)||i===2&&r.def!==null&&r.sust>r.def;
+  const meta=[80,70,null][i],exito=i===1?r.h0:r.ok,pct=ratio(exito,n),out=el('r'+i);
+  if(mal)errores.push("Revisa los conteos de "+nombre+".");
+  const falta=asistentes===null||n===null?null:asistentes-n;
+  const estado=mal?"Conteos incompatibles":n===0?"No aplica · 0 participantes":pct===null?"Medición pendiente":exito+"/"+n+" · "+pct.toFixed(1)+" %"+(meta===null?"":pct>=meta?" · Meta alcanzada":" · Meta pendiente");
+  out.textContent=estado+(mal||falta===null?"":" · Sin iniciar "+falta)+(i===2&&!mal&&r.def!==null&&r.sust!==null?" · Defensa "+r.sust+"/"+r.def:"");
+  out.className=mal?"bad":"";
+  observaciones.push({nombre,...r,sin_iniciar:falta,porcentaje:pct,meta,meta_lograda:meta===null||pct===null?null:pct>=meta,defensa_pct:i===2?ratio(r.sust,r.def):undefined});
+ });
+ let ultimo=0,real=0,faltan=false;
+ const tiempos=tramos.map(([nombre,plan],i)=>{
+  const inicio=val("a"+i),fin=val("b"+i),dur=inicio===null||fin===null?null:fin-inicio;
+  if((inicio!==null&&inicio<ultimo)||(fin!==null&&fin<(inicio??ultimo)))errores.push("Revisa el orden en "+nombre+".");
+  ultimo=fin??inicio??ultimo;real+=dur??0;faltan||=dur===null;el("d"+i).textContent=dur??"—";return {nombre,plan,inicio,fin,duracion:dur}
+ });
+ el('duracion').textContent=faltan?"Plan de 159 minutos · registro parcial":'Fin al minuto '+ultimo+' · Diferencia frente a 159 min: '+(ultimo-159)+' · Minutos sin asignar: '+(ultimo-real);
+ el('aviso').textContent=errores.join(" ")||(completos?"Registro completo. Revisar la evidencia antes de decidir.":"Registro parcial. Los valores vacíos se guardan como pendientes.");
+ el('guardar').disabled=errores.length>0||![...document.querySelectorAll("input")].some(e=>e.value!=="");
+ return {sesion:"S01",plan_minutos:min,asistentes,registro_completo:completos&&!errores.length,observaciones,tiempos};
+}
+document.addEventListener("input",calcular);calcular();
+el('guardar').onclick=()=>{const datos=calcular();if(el('guardar').disabled)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:"application/json"}));a.download="S01-piloto.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+</script></html>

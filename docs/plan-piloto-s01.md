@@ -22,6 +22,8 @@ Ver [plan de intervención de 159 minutos](S01_plan_159min.md).
 4. Reexporta el plan para 138 o vuelve a ejecutar el cuaderno con 137. Al igualar los tres valores obtienes **PLAN_COMPATIBLE**. No edites el JSON manualmente.
 5. Si el archivo falta o no es JSON válido, el cuaderno explica cómo recuperarlo. Si no se aporta plan, la ruta guiada sigue siendo utilizable. Un plan válido sin ejecución autónoma no se presenta como compatible con una ejecución.
 
+Para registrar este ensayo, descarga el [instrumento local docente](S01_piloto_159.html) y ábrelo en un navegador. Un espacio vacío significa que faltó medir. El valor cero exige haberlo comprobado.
+
 ## 2. Plan de aula: 159 minutos
 
 Los tiempos son metas del ensayo, no mediciones. El docente usa solo presentación y cuaderno. El apéndice queda fuera del recorrido obligatorio.

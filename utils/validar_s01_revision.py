@@ -249,6 +249,20 @@ if args.browser or args.browser_interaction:
             with page.expect_download() as enlace_ruta:
                 page.locator("#classRoute").get_by_role("link", name="Descargar cuaderno de esta versión").click()
             assert enlace_ruta.value.path().read_bytes() == (REV / "s01-laboratorio.ipynb").read_bytes()
+            page.locator("#jump").select_option("22")
+            variacion=page.locator("#experiment .controls select").first
+            variacion.select_option("Intercambiar entidades")
+            cotejo=page.locator(".cotejo-s01")
+            assert "dos procesos" in cotejo.inner_text()
+            assert cotejo.locator("strong").count()==2
+            assert not page.evaluate("document.documentElement.scrollWidth > innerWidth+2")
+            variacion.select_option("Invertir orden")
+            assert "Se invirtió el orden" in cotejo.inner_text()
+            assert not cotejo.locator("strong").count()
+            variacion.select_option("Modificar entidad")
+            assert cotejo.locator("strong").count()==1
+            variacion.select_option("Sin cambio")
+            assert "La copia coincide" in cotejo.inner_text()
             page.locator("#jump").select_option("24")
             panel=page.locator("#control159")
             assert panel.is_visible()
