@@ -77,3 +77,13 @@ body:not(.read-mode):not(.explore-mode){display:flex;flex-direction:column;heigh
 
 @media(prefers-reduced-motion:no-preference){.cover-art svg rect.pixel{animation:entrar .4s ease-out both}@keyframes entrar{from{opacity:0;transform:translateY(-8px)}}}.escena svg{font-variant-numeric:tabular-nums}
 footer #jump{min-height:32px;line-height:1.2;padding:3px 6px}
+body:not(.read-mode) #concept,body:not(.read-mode) .guia~.callout,.read-mode .guia{display:none}
+.guia{display:grid;gap:14px;align-content:center}
+.guia p{font-size:clamp(21px,2.1vw,36px);font-weight:650;line-height:1.22;color:#17345a;margin:0}
+.guia img{width:clamp(108px,12vw,190px)!important;margin:0!important}
+body:not(.read-mode) header a:first-of-type,body:not(.read-mode) header a:nth-of-type(4),body:not(.read-mode) #visualToggle,body:not(.read-mode) #routeToggle,body:not(.read-mode) #exploreToggle{display:none}
+@media(min-width:761px){body:not(.read-mode) .cols{grid-template-columns:1fr 2.35fr;align-items:center;gap:4vw}body:not(.read-mode) .escena svg{max-height:43vh}body:not(.read-mode) .visual{padding:0;border:none}body:not(.read-mode) .escena{padding:14px;gap:12px}}
+@media(max-width:760px){.guia{grid-template-columns:60px auto;align-items:center;gap:10px}.guia img{width:60px!important}.guia p{font-size:18px}body:not(.read-mode) .visual{order:1;padding:0;border:none}body:not(.read-mode) header strong,body:not(.read-mode) header a[download],body:not(.read-mode) #fullscreen{display:none}body:not(.read-mode) header{padding:6px;gap:4px;justify-content:center}body:not(.read-mode) header button,body:not(.read-mode) header a{font-size:12px;padding:4px}body:not(.read-mode) .stage h1{font-size:23px;margin:6px 0 14px}}
+body:not(.read-mode) #reading{display:none}header #readingToggle{display:inline-block}
+.escena svg rect{animation:none}
+@media(prefers-reduced-motion:no-preference){.escena svg{animation:mostrar .2s ease-out}@keyframes mostrar{from{opacity:.76}}}
