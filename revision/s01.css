@@ -87,3 +87,17 @@ body:not(.read-mode) header a:first-of-type,body:not(.read-mode) header a:nth-of
 body:not(.read-mode) #reading{display:none}header #readingToggle{display:inline-block}
 .escena svg rect{animation:none}
 @media(prefers-reduced-motion:no-preference){.escena svg{animation:mostrar .2s ease-out}@keyframes mostrar{from{opacity:.76}}}
+body:not(.read-mode) .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.76fr);gap:3vw}
+.guia{display:block;line-height:1.42;color:#243b52;font-size:clamp(18px,1.52vw,28px)}
+.guia img{float:left;width:clamp(72px,6.8vw,108px)!important;margin:0 14px 6px 0!important}
+.guia p{clear:both;margin-top:18px;border-top:3px solid #12978c;padding-top:13px;font-size:1.12em;line-height:1.25}
+@media(max-width:760px){.guia{font-size:16px}.guia img{width:60px!important}.guia p{margin-top:10px;padding-top:8px}.cols{align-items:stretch}}
+@media(max-width:760px){
+body footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 7px;gap:4px;font-size:13px}
+body footer button{margin:0;padding:6px 1px;font-size:13px;min-height:36px}
+body footer #progress{grid-column:1/3;font-size:11px}
+body footer label,body footer .grow{display:none}
+body footer #jump{width:100%;min-width:0;font-size:12px}
+body:not(.read-mode) header .grow{display:none}
+body:not(.read-mode) header button,body:not(.read-mode) header a{font-size:11px;margin:0;padding:4px 1px}
+}
