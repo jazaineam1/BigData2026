@@ -3,8 +3,8 @@
     7,
     "01 · La misión",
     "Llegaron 200 filas. ¿Llegaron los 200 procesos?",
-    "Laura debe decidir si publica el informe de Compras Claras. Recibió cuatro páginas de 50 filas. Una página podría repetir procesos de la anterior.",
-    "Vota antes de calcular. ¿Publicarías ya, pedirías más filas o comprobarías los identificadores?",
+    "Laura recibió cuatro respuestas de 50 filas. A cada respuesta la llamamos página. Si un proceso aparece dos veces, ¿qué pasa con el total?",
+    "Cada cuadro representa un proceso. Verde si llegó una vez, naranja si se repitió y gris si falta. ¿Publicarías el informe?",
     "Una fila representa un proceso en este corte de SECOP. El archivo permite contar procesos por entidad. Para comparar gasto faltan los valores contratados.",
     "flow",
     [
@@ -852,9 +852,9 @@
   [
     5,
     "12 · Paginación",
-    "LIMIT y OFFSET sin perder registros",
-    "Una página es un subconjunto ordenado. OFFSET desplaza el inicio; un último bloque puede ser menor que el límite. Un orden estable reduce inconsistencias, pero no congela una API que cambia mientras se consulta.",
-    "Usa límite 37 y offsets 0, 37, 74; contrasta páginas y última identidad con A5.",
+    "¿Dónde empieza la segunda página?",
+    "Imagina una lista numerada del 1 al 200. LIMIT 50 pide hasta 50 filas. OFFSET 40 omite las primeras 40 y empieza en la fila 41.",
+    "La primera página trae las filas 1–50. Si la segunda trae 41–90, señala las diez filas que ya tenías. ¿Qué OFFSET usarías para empezar en la 51?",
     "Compara cobertura de la secuencia completa: todas las identidades exactamente una vez. Aquí no se está llamando a una API.",
     "pages",
     null,
@@ -862,11 +862,11 @@
       "La paginación permite recuperar un conjunto grande a través de solicitudes pequeñas. LIMIT indica el máximo de filas de una página y OFFSET cuántas filas omitir antes de comenzar. Para un conjunto estático de 200 registros con límite 30, las páginas comienzan en 0, 30, 60, 90, 120, 150 y 180. La última contiene veinte filas. El orden debe ser estable y, cuando sea posible, utilizar una clave única; si dos filas empatan, un segundo criterio de ordenación evita ambigüedad. En una API viva, insertar o eliminar registros antes de nuestro offset puede desplazar páginas y provocar duplicados u omisiones. Un orden estable ayuda, pero no congela los datos. En una adquisición más exigente necesitamos una ventana temporal fija, una instantánea del proveedor o una estrategia de paginación por clave, según las garantías de la fuente.",
       "Si descargamos con límite 50 y offsets 0, 50, 100 y 150, el corpus estático debe devolver cuatro páginas. Si por error usamos offsets 0, 40, 80 y 120, algunas páginas se solapan y faltan filas del final. Contar cuatro páginas de cincuenta no detectaría el problema; comparar IDs únicos sí lo revela. Por eso debemos comprobar cobertura e identidad, no solo suma de tamaños.",
       "En el simulador fija límite 30 y observa la primera página. Salta al offset 180 para verificar el último bloque. Después prueba límite 50 y calcula el número de páginas antes de mirar el indicador. Explica por qué un offset 200 devuelve cero filas y por qué este ejercicio no garantiza cobertura de una API en vivo.",
-      "Para una lista de N elementos, con limit L y salto igual a L, el número de páginas es techo(N/L). La última puede ser parcial. Si N=12 y L=5, offsets 0,5,10 devuelven 5,5,2. Un bucle que se detiene antes de leer la última ventana pierde dos registros. Si no se conoce N, una respuesta menor que limit puede servir como criterio de parada solo bajo las garantías documentadas por la fuente; no generalices ese comportamiento a todos los servicios."
+      "Para una lista de N elementos, con limit L y avance igual a L, el número de páginas es techo(N/L). La última puede ser parcial. Si N=12 y L=5, offsets 0,5,10 devuelven 5,5,2. Un bucle que se detiene antes de leer la última ventana pierde dos registros. Si no se conoce N, una respuesta menor que limit puede servir como criterio de parada solo bajo las garantías documentadas por la fuente; no generalices ese comportamiento a todos los servicios."
     ],
     "A5",
     {
-      "question": "En una lista congelada de 12 filas, limit=5 y salto=5. ¿Qué offsets cubren toda la lista?",
+      "question": "En una lista congelada de 12 filas, limit=5 y avance=5. ¿Qué offsets cubren toda la lista?",
       "choices": [
         "0 y 5.",
         "5, 10 y 15.",
@@ -889,7 +889,7 @@
           "El tamaño de página introduce un equilibrio entre cantidad de peticiones y tamaño de respuesta. En un modelo ideal con cien milisegundos fijos por solicitud y un milisegundo por fila, recuperar 200 registros con límite 50 requiere 600 ms: cuatro veces cien más doscientos. Con límite 20 requiere 1.200 ms. El modelo ignora variación de red, concurrencia, costo del servidor y caché, de modo que no mide SECOP. Si una petición grande falla, su reintento puede transferir más datos. Si un cuerpo supera un límite de bytes, aunque el número de registros sea permitido, debe registrarse la incidencia y reconsiderar el tamaño de la página.",
           "Algunos motores pueden tener costo creciente para offsets grandes porque necesitan localizar y omitir posiciones previas. Ese comportamiento depende del plan de consulta, no pertenece al protocolo universal. La paginación por clave o cursor puede recuperar registros posteriores a una referencia y evitar parte de ese trabajo si la plataforma lo soporta. Para utilizarla hace falta un orden total: con fecha y ID, avanzar únicamente por fecha podría omitir otras filas con la misma fecha. Un predicado de continuación puede requerir fecha mayor o fecha igual e ID mayor, de acuerdo con el orden y tipos del recurso. En S01 se aprende primero la aritmética de ventanas sobre un orden fijo, antes de estudiar motores e índices.",
           "Una adquisición reproducible documenta cada ventana, no solo la cantidad total. El registro de offset, límite, cantidad real y estado permite reconstruir el recorrido. Registrar primera y última identidad ayuda a localizar fronteras; conservar todas las identidades permite verificar cobertura exacta cuando la referencia existe. El manifiesto de A7 conserva parámetros, traza y controles. En una comparación de dos configuraciones, se mantiene fijo el universo y el orden. Si cambia el filtro o tamaño del prefijo, la variación de resultado no demuestra un error de paginación. Las pruebas deben distinguir entre cambios de ejecución y cambios de población.",
-          "Ejercicio de transferencia: en un universo de 103 procesos, calcula ventanas y filas finales con límites 20, 25 y 50. Las soluciones son seis páginas y tres filas, cinco y tres, tres y tres. Dibuja las primeras tres ventanas usando limit 20 y salto 21; ubica los huecos. Repite con salto 19 y ubica repeticiones. Comprueba después en A5 con un tamaño de página distinto a 37. Explica qué propiedades deben permanecer invariantes. El criterio de éxito no es obtener el mismo número de solicitudes, sino preservar las identidades del universo y su contenido."
+          "Ejercicio de transferencia: en un universo de 103 procesos, calcula ventanas y filas finales con límites 20, 25 y 50. Las soluciones son seis páginas y tres filas, cinco y tres, tres y tres. Dibuja las primeras tres ventanas usando limit 20 y avance 21; ubica los huecos. Repite con avance 19 y ubica repeticiones. Comprueba después en A5 con un tamaño de página distinto a 37. Explica qué propiedades deben permanecer invariantes. El criterio de éxito no es obtener el mismo número de solicitudes, sino preservar las identidades del universo y su contenido."
         ]
       }
     ],
@@ -916,21 +916,21 @@
   [
     4,
     "12B · Control de cobertura",
-    "¿Cómo detectamos una adquisición incompleta?",
-    "La cantidad recibida puede ser correcta y aun así contener duplicados y omisiones. Compara IDs, no solamente filas.",
-    "Con 4 páginas de 50 y salto 40, predice si 200 filas garantizan cobertura. Comprueba IDs únicos y faltantes; corrige el salto.",
-    "Prueba sobre instantánea estática, no sobre API viva.",
+    "¿Qué filas se repiten y cuáles faltan?",
+    "El avance indica cuánto se mueve el inicio de cada página. Si avanzas 40 filas, empiezas en 1, 41, 81 y 121. Cada página pide hasta 50.",
+    "Prueba 40, 50 y 60. ¿Cuándo se repiten filas? ¿Cuándo quedan huecos? Comprueba tu predicción en A5.",
+    "Usamos una lista fija y ordenada. Si cambia el orden entre consultas, también pueden repetirse procesos.",
     "coverage",
     null,
     [
       "La paginación es un procedimiento de adquisición, no una prueba de completitud. En una fuente estática conocemos un universo de identificadores y podemos verificar si todos fueron recuperados. En una fuente remota que cambia, ese universo debe fijarse mediante un contrato, por ejemplo una ventana de tiempo, y un mecanismo de consulta que permita reproducirla. Si la API no ofrece una instantánea coherente, debemos declarar la limitación. La primera comprobación es contar filas recibidas; la segunda es contar identificadores únicos; la tercera compara el conjunto recibido con el conjunto de referencia cuando este se conoce. Los tres resultados responden preguntas diferentes. Si un ID se repite, la cantidad de filas aumenta sin ampliar cobertura. Si una página se omite, una simple deduplicación no recupera los registros faltantes. La corrección debe actuar sobre la adquisición y no solamente limpiar el resultado.",
       "En el ejemplo de 200 procesos, solicitamos cuatro páginas de 50. Con desplazamientos 0, 40, 80 y 120 recuperamos 200 filas, pero solo 170 identidades: faltan 30 y existen 30 repeticiones. Con desplazamientos 0, 50, 100 y 150 recuperamos 200 filas e identidades. El número de páginas y de filas es idéntico; la cobertura es distinta. Este es un ejemplo controlado con datos reales de la instantánea, no un fallo observado en SECOP.",
-      "Compara saltos de 40 y 50 con límite fijo de 50. Revisa las cuatro páginas y observa los indicadores antes de ver los identificadores ausentes. Cambia a 60 y explica por qué aparecen huecos. Escribe la regla de validación en términos de conjuntos: no basta afirmar que filas recibidas igualan filas esperadas.",
+      "Compara avances de 40 y 50 con límite fijo de 50. Revisa las cuatro páginas y observa los indicadores antes de ver los identificadores ausentes. Cambia a 60 y explica por qué aparecen huecos. Escribe la regla de validación en términos de conjuntos: no basta afirmar que filas recibidas igualan filas esperadas.",
       "La conciliación debe usar identidades. Si llegan 200 filas pero existen 170 IDs, hay 30 repeticiones adicionales. Si el universo congelado tiene 200 IDs y todas las filas pertenecen a ese universo, faltan 30. Es posible recibir un ID inesperado; por eso el control debe informar también extras. En A5 el conjunto esperado está disponible y permite verificar exactamente faltantes y extras. En un universo desconocido se necesita otra evidencia."
     ],
     "A5",
     {
-      "question": "Cuatro páginas de 50 con salto 40 producen 200 filas y 170 IDs del universo de 200. ¿Qué pasó?",
+      "question": "Cuatro páginas de 50 con avance 40 producen 200 filas y 170 IDs del universo de 200. ¿Qué pasó?",
       "choices": [
         "Nada; el total coincide.",
         "Hay 30 repeticiones adicionales y 30 IDs originales ausentes.",
@@ -939,21 +939,21 @@
       "correct": 1,
       "feedback": [
         "El conteo bruto oculta pérdidas y solapamientos. Debes conciliar identidades.",
-        "Sí. Los 30 registros repetidos compensan 30 faltantes en el conteo bruto. Corrige salto y verifica el conjunto.",
+        "Sí. Los 30 registros repetidos compensan 30 faltantes en el conteo bruto. Corrige avance y verifica el conjunto.",
         "No se han observado extras: los IDs pertenecen al mismo universo congelado."
       ],
-      "transfer": "Compara salto 50 y un salto superior; identifica cuál genera huecos sin duplicados."
+      "transfer": "Compara avance 50 y un avance superior; identifica cuál genera huecos sin duplicados."
     },
     [
       {
         "title": "Cobertura, multiplicidad y pruebas independientes",
         "paragraphs": [
           "La reconciliación compara el resultado con una definición independiente de universo esperado. Sea E el conjunto de identidades de origen y R el conjunto recibido. Las ausentes son E menos R y las extras R menos E. Si C es un contador de apariciones por identidad, las repeticiones adicionales son la suma de C[id]−1 para cada identidad que aparece más de una vez. No basta comparar conjuntos, porque se pierde multiplicidad. Tampoco basta comparar cantidad de filas. Una fuente puede devolver todas las identidades y una copia adicional: cobertura completa, pero unicidad incumplida. Otra puede reemplazar un ID válido por uno inesperado sin alterar conteo total.",
-          "Cuatro páginas de cincuenta con salto cuarenta cubren las posiciones 0–49, 40–89, 80–129 y 120–169. Las tres fronteras tienen diez repeticiones adicionales cada una. Se reciben doscientas filas, 170 identidades distintas y faltan treinta respecto del universo original de doscientos. Este contraejemplo invalida un control que solo comprueba len(resultado)==200. Con salto sesenta, las ventanas 0–49,60–109,120–169 y 180–199 producen 170 filas, ninguna repetición y treinta ausencias. Un control exclusivo de duplicación también aprobaría indebidamente el segundo escenario. En ambos casos el conjunto esperado debe obtenerse directamente del snapshot, no de las ventanas cuya cobertura se quiere probar.",
+          "Cuatro páginas de cincuenta con avance cuarenta cubren las índices de Python (desde cero) 0–49, 40–89, 80–129 y 120–169. Las tres fronteras tienen diez repeticiones adicionales cada una. Se reciben doscientas filas, 170 identidades distintas y faltan treinta respecto del universo original de doscientos. Este contraejemplo invalida un control que solo comprueba len(resultado)==200. Con avance sesenta, las ventanas 0–49,60–109,120–169 y 180–199 producen 170 filas, ninguna repetición y treinta ausencias. Un control exclusivo de duplicación también aprobaría indebidamente el segundo escenario. En ambos casos el conjunto esperado debe obtenerse directamente del snapshot, no de las ventanas cuya cobertura se quiere probar.",
           "Cobertura sobre un universo conocido se calcula con |E∩R| dividido por |E|. Usar |R|/|E| podría enmascarar ausencias cuando aparecen extras. La tasa de repeticiones adicionales sobre filas recibidas es otra métrica: en el primer ejemplo es 30/200, 15 %, mientras la cobertura es 170/200, 85 %. Estos números se refieren únicamente a las ventanas y universo congelado de esta práctica. No se extrapolan a SECOP completo. Un porcentaje de identidades repetidas también es diferente de repeticiones adicionales: cinco copias de la misma identidad representan cuatro repeticiones y una identidad afectada.",
           "Las estructuras de validación se seleccionan según propiedad. Un conjunto comprueba pertenencia; una lista conserva orden y multiplicidad; un contador conserva multiplicidad; un mapa por ID permite comparar contenido. Un mapa puede ocultar repetición si se crea sobrescribiendo entradas sin verificar unicidad. El hash de una lista serializada permite comprobar los bytes bajo una representación acordada, pero no explicar qué ID difiere. En A5 se verifican ausentes y extras; en A4.1 se verifica además cada registro contra el snapshot y la secuencia al releer. Una fuente viva no siempre ofrece una referencia completa, por lo que se debe expresar con precisión qué controles son posibles.",
           "Una prueba independiente evita construir resultado y referencia con el mismo algoritmo defectuoso. Para paginación, el universo esperado es la lista fuente; para agregación, el conteo directo recorre las observaciones sin usar el mismo acumulador por ventanas. Se puede fortalecer la prueba con otra implementación, por ejemplo pandas frente a un Counter. No toda igualdad entre dos rutas constituye independencia absoluta, especialmente si comparten normalización o filtrado. Por eso se diseñan pruebas negativas que alteran intencionalmente una propiedad y comprueban que el control la detecte. La referencia positiva demuestra que una ruta válida funciona; las pruebas negativas demuestran que el control no acepta todo indiscriminadamente.",
-          "Actividad: construye una tabla de pruebas con caso normal, salto menor, salto mayor, ID inesperado y contenido modificado. Para cada uno predice filas, únicos, ausentes, extras y cuál propiedad falla. En la última variante puedes mantener todos los IDs y cambiar el nombre de una entidad: el control de identidades no detectará la diferencia, pero la comparación de contenido sí. Explica qué resultado debe impedir publicar el manifiesto. Realiza la actividad sobre copias, nunca sobre RAW. El objetivo no es solamente obtener una cifra correcta, sino conocer qué errores la podrían producir y qué evidencia permite distinguirlos."
+          "Actividad: construye una tabla de pruebas con caso normal, avance menor, avance mayor, ID inesperado y contenido modificado. Para cada uno predice filas, únicos, ausentes, extras y cuál propiedad falla. En la última variante puedes mantener todos los IDs y cambiar el nombre de una entidad: el control de identidades no detectará la diferencia, pero la comparación de contenido sí. Explica qué resultado debe impedir publicar el manifiesto. Realiza la actividad sobre copias, nunca sobre RAW. El objetivo no es solamente obtener una cifra correcta, sino conocer qué errores la podrían producir y qué evidencia permite distinguirlos."
         ]
       }
     ],
@@ -972,7 +972,7 @@
       "script": {
         "title": "Comprueba cobertura",
         "say": "Si usamos límite cincuenta y desplazamiento cuarenta, cuatro solicitudes recuperan doscientas filas pero solo ciento setenta identidades. Hay treinta repeticiones y treinta ausentes. Por tanto, el total de filas no certifica cobertura. Debemos comparar conjuntos esperados y recibidos, y también multiplicidades. Hay tres cantidades distintas: filas recibidas, identidades distintas y universo esperado. Las repeticiones cuentan ocurrencias adicionales de IDs; los faltantes son elementos del conjunto esperado que no aparecen. Si además llegan IDs inesperados, debemos registrarlos por separado y no compensarlos con los faltantes.",
-        "do": "Vuelve a la votación inicial. Con límite 50 y salto 40, señala los intervalos 1–50, 41–90, 81–130 y 121–170. Pide señalar el primer proceso que nunca llegó. Repite con salto 50 y contrasta los ID reales con el corte de referencia."
+        "do": "Vuelve a la votación inicial. Con límite 50 y avance 40, señala los intervalos 1–50, 41–90, 81–130 y 121–170. Pide señalar el primer proceso que nunca llegó. Repite con avance 50 y contrasta los ID reales con el corte de referencia."
       },
       "cell": "s01-pages"
     }
@@ -994,7 +994,7 @@
     ],
     "A5",
     {
-      "question": "Se inserta un registro al inicio entre página 1 y 2. Ambas peticiones usan limit=4, salto=4. ¿Qué puede ocurrir?",
+      "question": "Se inserta un registro al inicio entre página 1 y 2. Ambas peticiones usan limit=4, avance=4. ¿Qué puede ocurrir?",
       "choices": [
         "Un registro anterior se repite y otro del universo inicial queda fuera.",
         "El orden elimina cualquier cambio en datos.",
