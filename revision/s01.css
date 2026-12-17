@@ -44,3 +44,25 @@ body:not(.read-mode):not(.explore-mode){display:flex;flex-direction:column;heigh
  body:not(.read-mode):not(.explore-mode) .stage{flex:1 0 auto;min-height:0}
  body:not(.read-mode):not(.explore-mode) footer{position:sticky}
 }
+
+/* S01: en proyectores sin la fuente prevista, ch puede reducir la columna a pocas letras. */
+.cover .cover-sub{max-width:32em;line-height:1.36}
+.cover h1{overflow-wrap:normal}
+#control159{padding:.85rem;background:#f0f8f7;color:#142153;border:1px solid #98c6c2;border-radius:12px;margin:.7rem 0}
+#control159 label{display:block;margin:8px 0;font-weight:600}
+#control159 input{width:5em;max-width:100%;margin:0 9px;background:white;color:#142153}
+#control159 .barras{display:flex;gap:4px;align-items:end;height:44px;margin:6px 0 12px}
+#control159 .barras b{flex:1;background:#066562;color:white;text-align:center;border-radius:5px;padding:6px 0}
+#control159 .barras b:last-child{background:#923813}
+#control159 :focus-visible{outline:3px solid #964118;outline-offset:2px}
+.route-nav a,header a{display:inline-block;line-height:1.4;padding:5px 4px;max-width:100%}
+.class-route p{max-width:48em}
+@media(max-width:760px){
+ header{gap:4px}
+ header strong{width:100%}
+ header a{font-size:14px}
+ body:has(#cover:not([hidden])) header button:disabled{display:none}
+ .cover h1{font-size:clamp(30px,9vw,42px)}
+ .cover-stats span{padding:6px 8px}
+ .cover-stats{gap:6px}
+}

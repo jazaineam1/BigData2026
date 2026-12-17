@@ -52,3 +52,18 @@ La simulación estudiantil reprodujo la ruta de 200 procesos y 51 entidades, con
 **Evidencia:** las 26 pantallas pasaron en Chromium en cuatro tamaños (360×800, 1280×720, 1366×768 y 1920×1080) sin scroll vertical interno. En cada tamaño se probó escribir 84/21/14 y obtener 4/4, preservar esas predicciones al cancelar el cambio a 85, iniciar un intento vacío al aplicar y verificar que el JSON exportado reflejara 85. También se comprobó el error para N=200, la operación por teclado y la descarga del cuaderno idéntica al archivo de esta versión. El núcleo exacto del cuaderno y tres configuraciones de QA pasaron en Python local, sin consulta viva; se verificaron los estados del ticket en los ZIP y que no certifiquen aprendizaje.
 
 **Puerta:** 4,34/5 provisional. No se verificó un dispositivo Android real, permisos institucionales en Colab, revisión editorial semántica ni ensayo humano de 150 minutos. S02 sigue bloqueada. Nada se publicó.
+
+## Iteración 05 · evidencia vigente, no solo un ZIP visible
+
+- **Estudiante simulado:** después de reejecutar A8.3, «Descarga tu evidencia» podía ofrecer el ZIP anterior con el mismo nombre. Ahora reejecutar cualquier paso de A8 que produce o modifica evidencia deja esa descarga pendiente. A8.4 debe regenerar y verificar la entrega integral. Los archivos anteriores se conservan. Se comprueba que el ZIP exterior sea íntegro y que contenga exactamente los paquetes esperados y que sus ZIP internos también se puedan abrir y verificar.
+- **Contrato del plan:** `true` y `1.0` ya no pasan como enteros en páginas/filas/bloques. Los JSON auténticos se siguen contrastando con N/L/C, identidades y conteos. El cuaderno explica cómo subir el archivo opcional, copiar su ruta y volver al modo sin archivo.
+- **Profesor simulado:** la guía distingue verificar el ZIP en el entorno, descargarlo al dispositivo y demostrar aprendizaje. Si se verifica el producto pero se bloquea la descarga, el registro conserva el logro de A8.4 y anota el bloqueo técnico aparte. Los tiempos, los denominadores y la rúbrica no cambian.
+
+La regresión reproduce el problema de descarga sobre la iteración 04 y prueba reejecución de A8.1/A8.2/A8.3, ZIP parcial, ticket inválido y una entrega con un ZIP interno dañado aun con CRC exterior correcto. También prueba ruta ausente, casos compatibles/no coincidentes, tipos errados de JSON y vuelta a «sin archivo». El ensayo institucional sigue pendiente; ni las pruebas locales ni la aparición del archivo en el entorno acreditan recepción por el navegador, defensa o aprendizaje. S01 sigue en 4,34/5 provisional y S02 permanece cerrada.
+
+
+## Iteración 06 · S01 en 159 minutos
+
+Se incorpora la iteración 05. Se enlazan la votación de apertura, el control de cobertura y A8.5. Se corrigieron la portada en proyección y el área de activación de los enlaces. La duración consta en el [plan](S01_plan_159min.md).
+
+Se ejecutaron las 35 celdas de código en Python directo. Se verificaron el ZIP, la integridad, la vigencia y las variantes 83, 84, 85, 105 y 126. El navegador Chromium recorrió 26 pantallas en cuatro tamaños, comprobaciones, descargas y cambios de caso. El entorno bloqueó el arranque de un núcleo Jupyter separado. No se probó Colab con cuenta de estudiante. La duración y el aprendizaje aún deben observarse.

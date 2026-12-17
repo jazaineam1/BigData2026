@@ -83,6 +83,66 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
             assert not llamadas
             exec(activa, env)
             assert llamadas == [str(env["ruta_evidencia"])]
+        with patch.dict(sys.modules, {"google.colab": colab}):
+            for nombre, volver_a_ejecutar in (("A8.1", variante), ("A8.2", solucion), ("A8.3", codigo(27)), ("ZIP parcial", codigo(29))):
+                anterior = env["ruta_evidencia"]
+                llamadas.clear()
+                exec(volver_a_ejecutar, env)
+                exec(activa, env)
+                assert not llamadas and anterior.is_file(), nombre
+                exec(exportar, env)
+                assert env["ruta_evidencia"] != anterior
+                exec(activa, env)
+                assert llamadas == [str(env["ruta_evidencia"])], nombre
+            llamadas.clear()
+            try:
+                exec(exportar.replace('"ids_faltantes": None', '"ids_faltantes": True'), env)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Un ticket inválido no debería habilitar la descarga")
+            exec(activa, env)
+            assert not llamadas
+        exec(exportar, env)
+        original = env["ruta_evidencia"]
+        corrupto = original.with_name("prueba-interno-danado.zip")
+        with zipfile.ZipFile(original) as bueno, zipfile.ZipFile(corrupto,"w") as malo:
+            for nombre in bueno.namelist():
+                malo.writestr(nombre,b"no es un ZIP" if nombre=="datos/caso_1.zip" else bueno.read(nombre))
+        with zipfile.ZipFile(corrupto) as z:
+            assert z.testzip() is None
+        try:
+            env["verificar_zip_entrega"](corrupto)
+        except ValueError as exc:
+            assert "dañado" in str(exc)
+        else:
+            raise AssertionError("No detectó el ZIP interno dañado")
+        plan = {"schema":"s01-plan-v1","cases":[]}
+        from collections import Counter
+        for N,L,C in ((41,41,40),(41,42,40),(41,41,39),(42,41,40)):
+            filas=env["CORPUS"][:N]
+            plan["cases"].append({"N":N,"L":L,"C":C,"pages":(N+L-1)//L,"lastPage":N%L or L,
+              "blocks":(N+C-1)//C,"lastBlock":N%C or C,"ids":[r["id_proceso"] for r in filas],
+              "counts":[list(par) for par in Counter(r["entidad"] for r in filas).items()]})
+        archivo=Path(tmp)/"s01-plan.json"
+        def repetir_con_plan(ruta):
+            codigo_plan=codigo(27).replace('PLAN_PRESENTACION=""',f"PLAN_PRESENTACION={str(ruta)!r}")
+            exec(codigo_plan, env)
+            return env["resultado_plan_s01"]["estado"]
+        assert repetir_con_plan(archivo)=="PLAN_INVALIDO"
+        archivo.write_text(json.dumps(plan))
+        assert repetir_con_plan(archivo)=="PLAN_NO_COINCIDE"
+        codigo_base=variante.replace("N_AUTONOMO=85","N_AUTONOMO=41").replace("LIMIT_AUTONOMO=29","LIMIT_AUTONOMO=41").replace("CHUNK_AUTONOMO=17","CHUNK_AUTONOMO=40")
+        exec(codigo_base,env)
+        assert repetir_con_plan(archivo)=="PLAN_COMPATIBLE"
+        for campo, valor in (("pages",True),("lastBlock",1.0)):
+            copia_plan=json.loads(json.dumps(plan))
+            copia_plan["cases"][0][campo]=valor
+            archivo.write_text(json.dumps(copia_plan))
+            assert repetir_con_plan(archivo)=="PLAN_INVALIDO", (campo,valor)
+        exec(codigo(27), env)
+        assert env["resultado_plan_s01"]["estado"]=="PLAN_NO_APORTADO"
+        exec(exportar,env)
         cwd = Path.cwd()
         try:
             os.chdir(tmp)
@@ -102,4 +162,4 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
         assert not env["evidencia_paginacion"] and not env["evidencia_construccion"]
     finally:
         tempfile.tempdir = previo
-print("OK: división exacta, 2 diagnósticos independientes, recuperación/ZIP, rechazo de texto, limpieza de estados, reanudación y descarga optativa (Colab simulado y Jupyter local).")
+print("OK: división exacta, 2 diagnósticos independientes, recuperación/ZIP, rechazo de texto, limpieza de estados, reanudación, plan estricto, rechazo de ZIP interno dañado y descarga vigente (Colab simulado y Jupyter local).")

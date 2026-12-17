@@ -1,7 +1,11 @@
 # Puerta secuencial de calidad — S01
-Estado: **NO APROBADA / S02 BLOQUEADA**. Se exige ≥4,5/5, cada dimensión esencial ≥4, 40.000 palabras originales sustantivas deduplicadas por sesión, ≥25 diapositivas de enseñanza, laboratorio reproducible, evidencia visual y ensayo de 150 minutos. La calificación se justifica con evidencia; no se redondea para desbloquear. Solo se trabaja sobre S01 hasta que todas las puertas pasen. No se modifica main ni el curso publicado.
+Estado: **NO APROBADA / S02 BLOQUEADA**. Se exige ≥4,5/5, cada dimensión esencial ≥4, 40.000 palabras originales sustantivas deduplicadas por sesión, ≥25 diapositivas de enseñanza, laboratorio reproducible, evidencia visual y ensayo de 159 minutos. La calificación se justifica con evidencia; no se redondea para desbloquear. Solo se trabaja sobre S01 hasta que todas las puertas pasen. No se modifica main ni el curso publicado.
  
-## Implementación actual
+**Versión vigente.** [Plan de 159 minutos](S01_plan_159min.md) · [registro del piloto](plan-piloto-s01.md). Las mediciones de versiones anteriores se conservan como historial.
+
+La versión de 159 minutos contiene 68 celdas y 25 diapositivas de enseñanza. El control A8.5 cubre los minutos 140–149. Se conserva la valoración previa y queda pendiente el ensayo humano.
+
+## Historial de implementación
 S01 tiene 25 pantallas de enseñanza y una pausa, agenda total 150 min, presentación específica que conserva el piloto anterior, cinco mecanismos nuevos, lectura ampliada por pantalla, enlaces por sección A0–A8, y un cuaderno alternativo autónomo con 200 registros reales del snapshot (no descarga viva). La ruta por defecto no depende de red, ICFES remoto ni API. Se conservan el cuaderno original y las demás sesiones. Paquete RAW, derivados y manifiesto persistente en runtime. La consulta viva es optativa y separada.
  
 Conteo bruto de prosa de lectura en presentación: 8746; markdown de cuaderno: 1477. El total bruto 10223 no es elegible deduplicado y está por debajo de 40.000 incluso antes de excluir coincidencias. No se contabilizan datos incrustados, código ni metadatos. Estado de extensión: NO CUMPLE.
@@ -103,3 +107,7 @@ Prueba Python local de referencia con funciones copiadas y fixture sintético de
 ## Evidencia más reciente · iteración local 04 (16 de diciembre de 2026)
 
 La [bitácora de iteración](ciclo-mejora-pedagogica.md#iteración-local-04--escribir-el-caso-a8-y-corregir-el-ticket) registra controles numéricos explícitos y recuperación de predicciones de A8, pistas por campo del ticket, núcleo Python reproducido y 104 recorridos pantalla/tamaño en Chromium. No se trata de una prueba en Android real ni de un piloto. **Nota 4,34/5 provisional; S01 no aprobada y S02 bloqueada.** Siguen pendientes la revisión semántica, el acceso con cuenta estudiantil en Colab y el ensayo de 150 minutos con observación de autonomía.
+
+## Iteración 05 · verificación de entrega
+
+El cuaderno completo guardado, incluido el apéndice sin consulta viva, pasó la ejecución local por celdas. La regresión bloquea el ZIP anterior tras reejecutar A8 y comprueba que se pueda descargar una entrega recién generada; la llamada a Colab fue simulada en Python y la copia de Jupyter se verificó por bytes. La descarga en navegador con perfil estudiantil real y el piloto de 150 minutos no se dan por aprobados. La prueba de acceso ahora verifica el ZIP que llega al dispositivo; la rúbrica de aprendizaje no penaliza ese transporte como si fuera un error conceptual.

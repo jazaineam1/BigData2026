@@ -8,24 +8,25 @@
     "words_original_verified": false,
     "teaching_slides_25": true,
     "notebook_full_execution_verified": false,
-    "real_browser_verified": false,
-    "rehearsal_150_verified": false,
+    "real_browser_verified": true,
     "autonomy_observed": false,
-    "lexical_word_threshold_met": true
+    "lexical_word_threshold_met": true,
+    "rehearsal_159_verified": false,
+    "python_direct_full_verified": true
   },
   "word_count": {
-    "reading_gross": 8606,
+    "reading_gross": 8601,
     "chapters_gross": 17510,
-    "notebook_markdown_gross": 14957,
+    "notebook_markdown_gross": 15621,
     "formative_gross": 2367,
-    "total_gross": 43440,
+    "total_gross": 44099,
     "required_eligible": 40000,
-    "lexical_exact_dedup": 43137,
+    "lexical_exact_dedup": 43764,
     "near_matches": 0,
     "eligible_verified": null,
     "editorial_review_pending": true,
-    "teacher_notes_words": 3702,
-    "teacher_spoken_words": 3101
+    "teacher_notes_words": 3626,
+    "teacher_spoken_words": 3006
   },
   "rubric": [
     {
@@ -62,18 +63,18 @@
       "dimension": "Diseño visual y accesibilidad",
       "weight": 10,
       "score": 4,
-      "evidence": "Se incorporan paneles de feedback accesibles por texto y aria-live; sin render completo real, puede aumentar desplazamiento vertical. No se añadieron fotos externas."
+      "evidence": "Prueba en Chromium en cuatro tamaños. Pendiente validación con usuarios y proyector físico."
     },
     {
       "dimension": "Viabilidad temporal",
       "weight": 5,
       "score": 3.5,
-      "evidence": "150 min planificados, más tiempo para pandas/API/reducción, 3101 palabras orales y 25 min autónomos. Falta ensayo humano."
+      "evidence": "159 min planificados. Incluye A8 autónomo de 25 min, A8.5 de 9 min y cierre de 10 min. Falta ensayo humano."
     }
   ],
   "next_session": "S02",
   "next_session_unlocked": false,
-  "main_unchanged": "9876871419dca42e6a3d50bf5f2524a94e399a5a",
+  "main_unchanged": "6e3187bcbcc02c872fb8b2594bc71204ea521491",
   "qa": {
     "exact_snapshot_records": 200,
     "exact_snapshot_ids": 200,
@@ -242,11 +243,34 @@
       "notebook_execution": false,
       "real_browser": false,
       "student_observation": false
+    },
+    "revision_159": {
+      "minutes": 159,
+      "pause": 10,
+      "cells": 68,
+      "code": 35,
+      "python_direct": true,
+      "jupyter_kernel": "blocked",
+      "colab": "pending",
+      "chromium": [
+        "360x800",
+        "1280x720",
+        "1366x768",
+        "1920x1080"
+      ],
+      "cases": [
+        83,
+        84,
+        85,
+        105,
+        126
+      ],
+      "human_trial": false
     }
   },
   "pedagogical_design": {
     "live_checks": 7,
-    "core_code_cells": 17,
+    "core_code_cells": 19,
     "optional_code_cells": 16,
     "planned_autonomy_minutes": 25,
     "planned_closure_minutes": 10,
@@ -256,11 +280,14 @@
     "core_contiguous": true,
     "full_run_order": "núcleo, luego apéndice",
     "http_not_required_for_core": true,
-    "teacher_notes_words": 3702,
-    "teacher_spoken_words": 3101,
+    "teacher_notes_words": 3626,
+    "teacher_spoken_words": 3006,
     "illustrated_teaching_slides": 25,
     "cover": true,
     "diagnostic_tools": 21,
-    "prediction_tools": 6
-  }
+    "prediction_tools": 6,
+    "planned_minutes": 159,
+    "transfer_minutes": 9
+  },
+  "score_basis": "Valoración previa. No recalificada sin evidencia de aula."
 }

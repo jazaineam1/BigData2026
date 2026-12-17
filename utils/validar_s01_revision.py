@@ -23,7 +23,8 @@ nb = read(REV / "s01-laboratorio.ipynb")
 corpus = read(ROOT / "Datos/tc2_corpus_2026.json")["documentos"]
 gate = read(REV / "s01-calidad.json")
 teaching = [s for s in slides if s[1] != "Pausa"]
-assert len(slides) == 26 and len(teaching) == 25 and sum(s[0] for s in slides) == 150
+assert len(slides) == 26 and len(teaching) == 25 and sum(s[0] for s in slides) == 159
+assert [sum(x[0] for x in slides[:i]) for i in (11,12,23,24,25,26)] == [48,58,115,140,154,159]
 assert all(len(s)>11 and s[11] and all(u["title"] and u["paragraphs"] for u in s[11]) for s in teaching)
 assert len({c["id"] for c in nb["cells"]}) == len(nb["cells"])
 assert len(nb["cells"])>=44 and sum(c["cell_type"]=="code" for c in nb["cells"])>=24
@@ -40,7 +41,7 @@ for c in nb["cells"]:
         compile("".join(c["source"]), c["id"], "exec")
 assert "CONSULTA_VIVA=False" in "".join(cells["s01-http"]["source"])
 assert gate["state"] == "NO_APROBADA" and not gate["next_session_unlocked"]
-print("OK estática: 25 pantallas, 150 min, 25 comprobaciones, corpus exacto, sintaxis Python y puerta cerrada.")
+print("OK estática: 25 pantallas, 159 min, 25 comprobaciones, corpus exacto, sintaxis Python y puerta cerrada.")
 
 if args.execute or args.core:
     import nbformat
@@ -62,7 +63,14 @@ if args.execute or args.core:
         assert desajuste["diferencias"]==[{
             "campo":k,"nombre":{"N":"número de procesos","L":"límite por página","C":"tamaño del bloque"}[k],
             "plan":casos[0][k],"cuaderno":distinto}]
-        assert "Iguala" in desajuste["accion"]\n    plan["cases"][0]["ids"].reverse()\n    try: contrastar_plan_s01(plan)\n    except ValueError: pass\n    else: raise AssertionError("Plan alterado aceptado")\n    assert validar_construccion(CORPUS[:N],c,lambda filas,tam:dict(Counter(x["entidad"] for x in filas)))["filas"]==N\n    assert validar_paginacion_estudiante(CORPUS[:N],l,lambda filas,limite:[filas[i:i+limite] for i in range(0,len(filas),limite)])["filas"]==N\nprint("QA tres variantes, aislamiento y contrato de plan: OK")\n'''))
+        assert "Iguala" in desajuste["accion"]\n    plan["cases"][0]["ids"].reverse()\n    try: contrastar_plan_s01(plan)\n    except ValueError: pass\n    else: raise AssertionError("Plan alterado aceptado")\n    assert validar_construccion(CORPUS[:N],c,lambda filas,tam:dict(Counter(x["entidad"] for x in filas)))["filas"]==N\n    assert validar_paginacion_estudiante(CORPUS[:N],l,lambda filas,limite:[filas[i:i+limite] for i in range(0,len(filas),limite)])["filas"]==N\nfor corte, esperado in [(84,(4,21,6,14)),(85,(5,1,7,1)),(83,(4,20,6,13)),(105,(5,21,8,7)),(126,(6,21,9,14))]:
+    medido, archivo=auditar_corte(corte,esperado)
+    assert medido==esperado and archivo.is_file()
+for mal in [True,0,201,84.0]:
+    try: auditar_corte(mal)
+    except ValueError: pass
+    else: raise AssertionError("Corte inválido aceptado")
+print("QA A8.5 y tres variantes, aislamiento y contrato de plan: OK")\n'''))
             if args.direct:
                 cwd = Path.cwd()
                 try:
@@ -106,6 +114,7 @@ if args.browser or args.browser_interaction:
             page=browser.new_page(viewport={"width":width,"height":height})
             errors=[]
             page.on("pageerror", lambda e: errors.append(str(e)))
+            page.set_default_timeout(5000)
             page.goto(base_url + "index.html")
             with page.expect_download() as cuaderno_descargado:
                 page.get_by_role("link", name="Descargar cuaderno de esta versión").click()
@@ -240,6 +249,24 @@ if args.browser or args.browser_interaction:
             with page.expect_download() as enlace_ruta:
                 page.locator("#classRoute").get_by_role("link", name="Descargar cuaderno de esta versión").click()
             assert enlace_ruta.value.path().read_bytes() == (REV / "s01-laboratorio.ipynb").read_bytes()
+            page.locator("#jump").select_option("24")
+            panel=page.locator("#control159")
+            assert panel.is_visible()
+            for n, esperado in [(85,[5,1,7,1]),(83,[4,20,6,13]),(105,[5,21,8,7]),(126,[6,21,9,14])]:
+                panel.locator("select").select_option(str(n))
+                entradas=panel.locator("input")
+                assert all(not e.input_value() for e in entradas.all())
+                panel.locator("button").click()
+                assert "Completa las cuatro" in panel.inner_text()
+                for campo,x in zip(entradas.all(),esperado):
+                    campo.fill(str(x))
+                panel.locator("button").click()
+                assert "4/4 predicciones" in panel.inner_text()
+                entradas.first.fill("1")
+                assert "4/4" not in panel.inner_text()
+                panel.locator("button").click()
+                assert "3/4 predicciones" in panel.inner_text()
+                assert not page.evaluate("document.documentElement.scrollWidth > innerWidth+2")
             if errors: failures.extend({"viewport":[width,height],"error":e} for e in errors)
             page.close()
         browser.close()

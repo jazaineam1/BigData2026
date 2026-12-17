@@ -18,43 +18,43 @@ Se revisaron 25 preguntas: el índice correcto repetía 0,1,2, permitiendo adivi
 | Combinar estados y medir | A6 | Igualdad de agregados, interpretación de memoria lógica |
 | Construir y verificar producto | A7/A8 | Paquete releído, variante paramétrica, hipótesis y defensa |
  
-## Itinerario de 150 minutos (plan, no medición)
-| Intervalo | Actividad | Evidencia |
+**Versión vigente.** [Plan de 159 minutos](S01_plan_159min.md) · [registro del piloto](plan-piloto-s01.md). Las mediciones de versiones anteriores se conservan como historial.
+
+## Itinerario de 159 minutos
+
+| Minutos | Pantalla | Acción |
 |---|---|---|
-| 0–5 | 01 · La misión · Diagnóstico | Docente: plantea la decisión de Laura y recoge dos respuestas sin corregir inmediatamente. Estudiante: delimita pregunta y unidad. Evidencia: una afirmación permitida y otra que requiere datos adicionales. |
-| 5–9 | 02 · Escala y decisión · Modelo | Docente: fija llegada y capacidad, predice primero. Estudiante: calcula cola antes de mover el control. Evidencia: saldo y unidad. |
-| 9–13 | 03 · Diagnóstico · Diagnóstico | Docente: pide justificar una V mediante una métrica, no recitar definiciones. Estudiante: discute un caso y propone primera medición. |
-| 13–18 | 04 · Infraestructura · Modelo | Docente: explica RAM, disco, CPU y red; calcula el mínimo de una matriz. Estudiante: elige una estrategia bajo presupuesto. |
-| 18–22 | 05 · Estructuras · Ejemplo | Docente: muestra los mismos dos registros en CSV y JSON, y pregunta qué cambia. Estudiante: identifica campos y tipos. |
-| 22–26 | 05B · Identidad y grano · Ejemplo | Docente: dibuja P1–P3 y sus contratos; estudiante predice filas y únicos, luego verifica con control. |
-| 26–31 | 06 · Fuente real · Exploración | Docente: abre la fuente congelada y señala ID, entidad, descripción y procedencia. Estudiante: encuentra un ID y formula límite. |
-| 31–35 | 07 · Calidad · Exploración | Docente: introduce cinco copias y muestra el conteo. Estudiante: explica por qué cambian filas, no IDs. |
-| 35–39 | 08 · Primera transformación · Ejemplo | Docente: diferencia selección y agrupación. Estudiante: compara dos prefijos y predice la suma de conteos. |
-| 39–44 | 09 · Pandas · Práctica guiada | Docente: ejecuta A0/A3 y enseña la expresión groupby. Estudiante: cambia N_TEXTO o un prefijo y comprueba denominador. |
-| 44–50 | 10 · Texto · Práctica guiada | Docente: usa dos frases pequeñas y predice frecuencia. Estudiante: prueba un término real y explica diferencia. |
-| 50–60 | Pausa · Pausa | Descanso de diez minutos. No asignar lectura, tareas ni instalación. |
-| 60–63 | 11 · API · Modelo | Docente: dibuja cliente → petición → respuesta → validación. Estudiante: distingue HTTP 200 de contenido correcto. |
-| 63–68 | 12 · Paginación · Ejemplo resuelto | Docente: enseña 12 filas con limit=5 y offsets 0,5,10. Estudiante: predice página final y contrasta. |
-| 68–73 | 12B · Control de cobertura · Práctica con ayuda decreciente | Docente: muestra 200 filas con salto 40 y deja que el estudiante calcule únicos/ausentes. Estudiante: corrige el salto y explica. |
-| 73–76 | 12C · Orden y cambios · Contraejemplo | Docente: inserta P00 entre páginas. Estudiante: identifica repetido y ausente. |
-| 76–84 | 12D · Recuperación HTTP · Demostración técnica | Docente: ejecuta normal y transitorio del cliente HTTP y muestra trazas. Estudiante: predice el efecto de bajar intentos a dos. |
-| 84–89 | 13 · Fragmentar · Práctica guiada | Docente: muestra parciales A=2,B=1 y B=1,C=3. Estudiante: combina por clave y cambia chunk. |
-| 89–93 | 14 · Experimento manual · Ejemplo resuelto | Docente: plantea dos valores diez y ocho valores cien. Estudiante: calcula media global y compara. |
-| 93–97 | 14B · Estado combinable · Práctica con ayuda decreciente | Docente: proporciona estados parciales; estudiante calcula la combinación cuando hay nulos. |
-| 97–106 | 15 · Capacidad real en Python · Práctica de medición | Docente: ejecuta A6 benchmark de 10.000 filas y explica bytes lógicos. Estudiante: compara dos tamaños y justifica una decisión. |
-| 106–116 | 16 · Reutilizar el resultado · Producto guiado | Docente: ejecuta producir y señala los archivos. Estudiante: genera un paquete propio con universo fijo. |
-| 116–122 | 16B · Auditoría del producto · Prueba negativa | Docente: modifica una copia del paquete y muestra rechazo. Estudiante: explica qué controla hash y qué controla contenido. |
-| 122–138 | 17 · Construir tu propia adquisición · Autonomía | Estudiante: elige N, limit y chunk, calcula cuatro predicciones sin mostrar la solución, activa A8.1 y verifica dos paquetes. Docente: acompaña solo si hay bloqueo. |
-| 138–145 | 18 · Interpretar y defender · Evaluación de transferencia | Estudiante: explica una evidencia, un error detectado y un límite. Docente: contrasta con criterios formativos. |
-| 145–150 | 19 · Relevo · Cierre | Docente: aplica ticket de salida de tres preguntas y recoge el producto mínimo. Estudiante: declara fuente, grano, universo y una restricción desconocida. |
- 
-### Carga y prioridades
-50 min fundamentos y exploración; 10 min pausa; 24 min adquisición (incluida demostración HTTP); 22 min reducción y medición; 16 min producto y prueba negativa; 16 min autonomía; 12 min defensa/cierre. Las 25 diapositivas sirven como anclas de actividad y no como 25 lecturas. Priorizar siete comprobaciones. Ante retraso, retirar ampliaciones y proteger autonomía y cierre. La ruta de clase no obliga a leer la implementación completa del servidor ni las 24 pruebas de frontera; se conservan en los dos recursos existentes.
- 
+| 0–7 | 01 · La misión | Vota antes de calcular. ¿Publicarías ya, pedirías más filas o comprobarías los identificadores? |
+| 7–13 | 02 · Escala y decisión | Compara tasas constantes, picos y caídas; interpreta el saldo y la evolución de la cola. |
+| 13–16 | 03 · Diagnóstico | Asocia cada caso con la V dominante, luego explica qué medirías. No memorices solo nombres. |
+| 16–21 | 04 · Infraestructura | Compara presupuesto, tipo y tamaño de bloque; explica cuándo el modelo no permite lectura completa. |
+| 21–25 | 05 · Estructuras | Cambia representación de dos registros reales y examina la identidad, tipos y longitud de serialización. |
+| 25–28 | 05B · Identidad y grano | Predice filas y procesos únicos antes de aumentar los contratos de P1. Explica cuál conteo usarías para contar procesos. |
+| 28–31 | 06 · Fuente real | Filtra por texto o entidad, abre un expediente original y cambia de página. |
+| 31–34 | 07 · Calidad | Añade cinco copias y omite una entidad en la copia resultante. Contrasta con A3. |
+| 34–38 | 08 · Primera transformación | Alterna filtro, proyección y agrupación; identifica qué cambia y conserva el denominador. |
+| 38–45 | 09 · Pandas | Predice cuántos IDs únicos quedarán al duplicar filas. Después cambia N en s01-quality y comprueba la suma de los grupos. |
+| 45–48 | 10 · Texto | Escribe un término, observa cuántos documentos lo contienen y examina las palabras frecuentes. |
+| 48–58 | Pausa | Descanso |
+| 58–64 | 11 · API | Cambia límite, offset y estado HTTP; identifica si debes confirmar, corregir o reintentar. Ejecuta A4 sin red. |
+| 64–69 | 12 · Paginación | Usa límite 37 y offsets 0, 37, 74; contrasta páginas y última identidad con A5. |
+| 69–73 | 12B · Control de cobertura | Con 4 páginas de 50 y salto 40, predice si 200 filas garantizan cobertura. Comprueba IDs únicos y faltantes; corrige el salto. |
+| 73–76 | 12C · Orden y cambios | Activa la inserción entre páginas y verifica ausentes y repetidos. |
+| 76–81 | 12D · Recuperación HTTP | Predice la recuperación en el simulador. HTTP real local es ampliación docente, no requisito. |
+| 81–88 | 13 · Fragmentar | Compara un conteo por bloques con el directo. Provoca un fallo y decide qué conservar o corregir en el acumulador. |
+| 88–91 | 14 · Experimento manual | Cambia tamaños de los lotes y compara las dos medias. Predice cuándo serán iguales. |
+| 91–94 | 14B · Estado combinable | Cambia la proporción de faltantes y compara media global con media de medias. |
+| 94–102 | 15 · Capacidad real en Python | Ejecuta A6 con 10.000 y 100.000 filas; 1.000.000 es extensión manual controlada. Compara la misma operación y alcance. |
+| 102–110 | 16 · Reutilizar el resultado | Genera el paquete A7 y vuelve a abrirlo con el verificador. Señala dónde quedan datos, conteos y procedencia. |
+| 110–115 | 16B · Auditoría del producto | Altera una copia, anticipa qué control fallará y comprueba que el paquete original sigue válido. |
+| 115–140 | 17 · Construir tu propia adquisición | Predice cuatro valores antes de revelar resultados. Completa dos fragmentos de código, cambia una variable por vez y entrega tu evidencia. |
+| 140–154 | 18 · Interpretar y defender | Abre la actividad. Predice cuatro números y contrástalos en A8.5. Después decide si publicarías el archivo. |
+| 154–159 | 19 · Relevo | Entrega el ZIP y demuestra cobertura, qué se conserva al repaginar y qué no se puede inferir. |
+
 ### Criterios formativos, sin cambiar rúbrica oficial
 Producto mínimo: universo declarado, cobertura y unicidad, conteos correctos, paquete releído; variante propia con cuatro predicciones, explicación de una prueba negativa y un límite. Docente registra sin datos personales: completó producto, completó variante sin solución, justifica límite; distinguir estudiante que necesitó ayuda. Meta de ensayo: ≥80% producto y ≥70% variante autónoma (propuesta, no observada). Registrar tiempos reales por bloque y ajustar; no aprobar por planificación.
  
-## Evaluación provisional
+## Historial de evaluación provisional
 Diseño conceptual 4; actividad/autonomía 4 por ruta con ayuda decreciente y tarea observable (no se acredita resultado de estudiante); práctica 3; alineación 4,5 por matriz y secuencia explícitas; interpretación 4; visual/accesibilidad 3; tiempo 2 por itinerario priorizado, no ensayado. Ponderación previa: 20/20/20/15/10/10/5. Nota 3,68/5 redondeada (3,675 exacta). No alcanza 4,5 y no cumple las puertas de ejecución completa, navegador real, revisión semántica de extensión, ensayo ni autonomía observada. S02 bloqueada. No despliegue oficial.
 
 ## QA de la intervención pedagógica
@@ -87,7 +87,7 @@ La nueva portada, incluida en los ocho minutos de apertura, tiene ilustración v
 ### QA y límites
 HTML guardado reconstruido byte a byte a partir de fuentes. DOM simulado: portada/inicio/regreso, 26 pantallas, 75 respuestas, 26 pares de apertura/cierre y 89 cambios de controles sin errores. No equivale a navegador real. En el entorno local, copia de la función de medición con pandas 2.2.3: 9 ejecuciones, 10.000/100.000/1.000.000 filas y lectura completa/bloques de 1.000/5.000; sumas respectivas 499950/4999545/49999950 en todas las rutas. Para un millón: memoria lógica 16000132/16132/80132 bytes y tiempos de una corrida 0,073/0,541/0,147 s; no RAM máxima, ni comparación universal. No se ejecutó el ipynb guardado íntegro; DNS de GitHub inaccesible desde el contenedor. El conector sí permite leer y escribir. Prueba real de navegador, revisión semántica integral, ensayo de 150 minutos y observación de autonomía siguen pendientes. Conteo léxico depurado 42785, bruto 43076; 0 coincidencias del cribado, no certificación editorial.
 
-### Nueva ruta (150 min planificados)
+### Ruta histórica de 150 minutos, sustituida
 | Pantalla | Minutos |
 |---|---:|
 | 01 · La misión | 8 |

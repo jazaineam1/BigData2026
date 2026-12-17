@@ -2,10 +2,10 @@
   [
     7,
     "01 · La misión",
-    "Laura tiene que revisar contratación pública sin leer cada expediente",
-    "El producto de hoy no es un tablero vacío: será una adquisición reproducible. Recibimos una fuente, comprobamos identidad, exploramos contenido, dividimos lotes y entregamos RAW. En la siguiente sesión diseñaremos la arquitectura que lo recibe.",
-    "En una frase: qué representa una fila, qué afirmación permite el corpus y qué dato necesitarías para explicar el gasto.",
-    "Un registro representa un proceso en este corpus; no contiene valor contractual. No confundir con la API de contratos.",
+    "Llegaron 200 filas. ¿Llegaron los 200 procesos?",
+    "Laura debe decidir si publica el informe de Compras Claras. Recibió cuatro páginas de 50 filas. Una página podría repetir procesos de la anterior.",
+    "Vota antes de calcular. ¿Publicarías ya, pedirías más filas o comprobarías los identificadores?",
+    "Una fila representa un proceso en este corte de SECOP. El archivo permite contar procesos por entidad. Para comparar gasto faltan los valores contratados.",
     "flow",
     [
       "Fuente SECOP",
@@ -15,7 +15,7 @@
     ],
     [
       "Antes de utilizar una herramienta, definimos qué problema queremos resolver. SECOP publica información sobre compras públicas. Una persona que analiza contrataciones puede comenzar por localizar procesos de una entidad y leer sus objetos, pero necesita distinguir esa exploración de una investigación sobre recursos adjudicados. En nuestro corpus de procesos aparecen identificadores, entidades, nombres y descripciones; todavía no tenemos los valores de los contratos. La unidad de observación, también llamada grano, es aquello que representa cada registro. En este caso es un proceso, no un proveedor, un pago ni una factura. Si contamos registros únicos, contamos procesos de nuestra muestra. Si después descargamos una tabla de contratos, un proceso podría tener más de un contrato. Esta diferencia determina cómo podremos combinar ambas fuentes. Big Data empieza con esta pregunta y no con la instalación de un clúster.",
-      "Ejemplo resuelto: una entidad tiene tres procesos, uno de ellos con dos contratos. En la tabla de procesos hay tres filas; en una tabla que registra los contratos puede haber cuatro si cada uno de los otros procesos tiene uno. Contar las cuatro filas como procesos sería incorrecto. Hoy conservaremos el identificador y la procedencia para poder reconocer esa diferencia.",
+      "Ensaya con seis procesos, A, B, C, D, E y F. Recibes A, B, C y después C, D, E. Hay seis filas, cinco identificadores diferentes y falta F. Eliminar la segunda C deja cinco procesos. Para recuperar F hay que corregir la adquisición. La fuente de referencia es lo que permite nombrar el faltante.",
       "Abre el visor de datos en la pantalla 6. Selecciona una entidad y escribe dos preguntas: cuántos procesos aparecen en la muestra y cuánto dinero contrató esa entidad. Identifica cuál podemos contestar con los campos presentes y cuál necesita otra fuente. Al final de la sesión volveremos a comprobar la respuesta.",
       "Explica la diferencia entre una pregunta descriptiva y una decisión. Para una entidad que recibe muchas consultas, recuperar sus procesos permite identificar temas y distribuir trabajo de lectura; no permite deducir automáticamente el gasto si falta valor contractual. Antes de procesar, anota qué salida utilizaría Laura, en qué momento y qué dato faltaría para una decisión distinta. Un objetivo verificable es que otra persona pueda recuperar las mismas identidades del corpus y comprobar el conteo. Este criterio no depende de una marca de almacenamiento."
     ],
@@ -63,8 +63,8 @@
       ],
       "script": {
         "title": "Plantea el caso",
-        "say": "Laura debe explorar contratación pública, no juzgar gasto sin valores contractuales. Hoy construiremos una adquisición verificable. Un proceso es nuestra unidad de observación; no es una factura ni un contrato. Antes de hablar de herramientas, distingamos una pregunta que sí podemos responder de una que requiere otras fuentes. El resultado final contiene datos originales, conteos y un manifiesto. En la portada señalen el recorrido y abran el cuaderno en otra pestaña para evitar interrupciones posteriores. Para la decisión de hoy, una afirmación válida es identificar los procesos de la entidad X dentro del conjunto observado. Una afirmación inválida sería inferir cuánto dinero se adjudicó. La primera utiliza identidad y entidad; la segunda exige el valor y una fuente contractual.",
-        "do": "Espera 45 segundos en silencio. Escucha dos respuestas. Si se confunde proceso con contrato, dibuja un proceso con dos contratos y pregunta otra vez. No abras todavía el resultado del quiz."
+        "say": "Son las seis de la tarde. A Laura le piden publicar el informe antes de salir. El sistema promete 200 procesos y acaba de entregar 200 filas. Levanten la mano si publicarían. Ahora imaginen que una página comienza diez posiciones antes. ¿Cambiarían su decisión? Guarden su primera respuesta. Volveremos a ella con los identificadores delante.",
+        "do": "Recoge tres votos posibles. Espera antes de mostrar la pista. Vuelve a la decisión en el control de cobertura y en la defensa final."
       },
       "cell": "s01-a0"
     }
@@ -972,7 +972,7 @@
       "script": {
         "title": "Comprueba cobertura",
         "say": "Si usamos límite cincuenta y desplazamiento cuarenta, cuatro solicitudes recuperan doscientas filas pero solo ciento setenta identidades. Hay treinta repeticiones y treinta ausentes. Por tanto, el total de filas no certifica cobertura. Debemos comparar conjuntos esperados y recibidos, y también multiplicidades. Hay tres cantidades distintas: filas recibidas, identidades distintas y universo esperado. Las repeticiones cuentan ocurrencias adicionales de IDs; los faltantes son elementos del conjunto esperado que no aparecen. Si además llegan IDs inesperados, debemos registrarlos por separado y no compensarlos con los faltantes.",
-        "do": "Si propone deduplicar, pregunta «¿qué ID ausente recuperas así?». Después pide una prueba con salto igual al límite y una explicación de qué cambió en los controles."
+        "do": "Vuelve a la votación inicial. Con límite 50 y salto 40, señala los intervalos 1–50, 41–90, 81–130 y 121–170. Pide señalar el primer proceso que nunca llegó. Repite con salto 50 y contrasta los ID reales con el corte de referencia."
       },
       "cell": "s01-pages"
     }
@@ -1563,12 +1563,12 @@
     }
   ],
   [
-    5,
+    14,
     "18 · Interpretar y defender",
-    "Qué sabemos y qué no sabemos",
-    "Sabemos cuántos procesos hay en nuestra selección, cómo están representados, qué campos faltan y que el conteo fragmentado coincide. No sabemos el gasto, la representatividad, ni la causalidad. Un sistema grande requiere decisiones basadas en restricciones medidas.",
-    "Defiende un control con una evidencia del paquete y formula una inferencia que esos datos no permiten.",
-    "La evidencia de ejecución es distinta de una respuesta conceptual.",
+    "Cambió el corte. ¿Sirve todavía el ZIP?",
+    "Ayer había 84 procesos. Hoy llega uno más. La API entrega hasta 21 filas por página y Python procesa bloques de 14. ¿Qué se desactualizó?",
+    "Abre la actividad. Predice cuatro números y contrástalos en A8.5. Después decide si publicarías el archivo.",
+    "El ZIP puede abrir correctamente y pertenecer a otro corte. Compara sus identificadores con la fuente esperada.",
     "quiz",
     [
       [
@@ -1629,8 +1629,8 @@
     ],
     {
       "phase": "Evaluación de transferencia",
-      "facilitation": "Da un minuto para preparar la defensa. Pide señalar archivo o resultado, explicar el mecanismo y enunciar un límite con el mismo criterio para todos.",
-      "scope": "Seleccionar dos defensas breves; no convertir en nueva evaluación sumativa. Registrar quién completó de forma autónoma, sin inventar resultados.",
+      "facilitation": "2 min para anticipar, 3 para contrastar, 2 para reabrir el ZIP y 2 para alterar una copia. Después, en cinco minutos, intercambia evidencias y defiende una decisión.",
+      "scope": "140–149 min para el cambio de corte. 149–154 min para la defensa individual.",
       "liveCheck": false,
       "visual": [
         "defend",
@@ -1641,10 +1641,10 @@
       ],
       "script": {
         "title": "Defiende evidencia",
-        "say": "Una afirmación válida identifica universo, variable y procedimiento. Puedo decir que una entidad tiene más procesos en este prefijo, pero no que contrató más dinero ni que cometió irregularidades. Si dos estrategias conservan RAW, puedo afirmar equivalencia de esa ejecución, no superioridad universal. Toda defensa debe incluir una limitación observada. Una defensa técnica debe ser breve pero reproducible: identificamos una hipótesis, el control que aplicamos y el resultado. Si otra persona cambia el entorno, el tiempo puede ser distinto; la suma y el conjunto de IDs deben conservarse si los datos y las reglas son iguales.",
-        "do": "Recoge dos defensas y comprueba qué evidencia sustenta cada conclusión. Acepta señalar el dato en la salida y explicarlo oralmente; distingue acceso, explicación y ejecución."
+        "say": "Ayer el último grupo estaba lleno. Hoy se agrega un proceso. ¿Cuántas peticiones nuevas hacen falta? ¿Y cuántos bloques adicionales leerá Python? Antes de mirar la pantalla, registra tu predicción. Ahora muéstrale a tu compañero por qué el archivo anterior puede abrir y seguir siendo inadecuado. Si alguien reemplaza la última fila por la primera, ¿qué control te protege?",
+        "do": "Primero oculta el resultado. Pide al compañero que cambie únicamente el corte a 83, 105 o 126. Solicita el ID faltante en la copia alterada y registra la ayuda prestada. Conserva 5 minutos para la defensa."
       },
-      "cell": "s01-ticket-salida"
+      "cell": "A8.5 · Cambio de corte y defensa"
     }
   ],
   [
@@ -1699,7 +1699,7 @@
     {
       "phase": "Cierre",
       "facilitation": "Clasifica el resultado: producto verificado, variante sin ayuda, defensa con evidencia. Registra el denominador y los bloqueos; no inferir dominio por abrir el ZIP.",
-      "scope": "145–150 min. Cierra sin avanzar a S02. La nota pedagógica de la clase requiere revisar evidencia real de aula.",
+      "scope": "154–159 min. Deja el relevo preparado. La siguiente sesión sigue pendiente de aprobación.",
       "liveCheck": true,
       "visual": [
         "handoff",

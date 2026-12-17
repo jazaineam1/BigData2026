@@ -1,6 +1,6 @@
 # S01 · Qué observar para saber si se aprendió
 
-Guía docente interna de los **dos recursos de estudiante**: [presentación](../revision/s01.html) y [cuaderno](../revision/s01-laboratorio.ipynb). No es un tercer recurso del estudiante ni una rúbrica oficial. La clase de 150 minutos es un diseño a ensayar, no una duración ya comprobada.
+Guía docente interna de los **dos recursos de estudiante**: [presentación](../revision/s01.html) y [cuaderno](../revision/s01-laboratorio.ipynb). No es un tercer recurso del estudiante ni una rúbrica oficial. La clase de 159 minutos es un diseño a ensayar, no una duración ya comprobada.
 
 ## Objetivos, práctica y evidencia
 
@@ -14,7 +14,7 @@ Guía docente interna de los **dos recursos de estudiante**: [presentación](../
 
 ## Gestión en aula: mínimos, apoyos y evaluación
 
-- **Minutaje de la presentación:** 0–48 fundamentos y exploración; 48–58 pausa; 58–81 adquisición; 81–102 reducción; 102–115 producto y prueba negativa; **115–140 reto propio**; **140–150 defensa y ticket**. En A8: 4 min para hipótesis, 8 para construcción, 8 para contraste y 5 para evidencia. Si se atrasa el grupo, suprimir la demostración HTTP local (76–81) y reducir la medición a una comparación; proteger pausa, autonomía y cierre.
+- **Minutaje de la presentación:** 0–48 fundamentos y exploración; 48–58 pausa; 58–81 adquisición; 81–102 reducción; 102–115 producto y prueba negativa; **115–140 reto propio**; **140–149 contraste de cortes en A8.5** y **149–159 defensa y relevo**. En A8: 4 min para hipótesis, 8 para construcción, 8 para contraste y 5 para evidencia. Si se atrasa el grupo, suprimir la demostración HTTP local (76–81) y reducir la medición a una comparación; proteger pausa, autonomía y cierre.
 - **Protección de la evaluación:** pedir predicciones antes de mostrar resultados y aceptar intentos incorrectos si la evidencia de ejecución muestra cómo se contrastaron. Una predicción acertada no acredita por sí sola construcción ni comprensión. Permitir señalar el dato en la salida y explicarlo oralmente, o mostrar evidencia estructurada, con los mismos criterios. No se agrega ningún campo abierto obligatorio ni se premia fluidez oral.
 - **Niveles de apoyo:** H0, sin pista conceptual (incluye apoyos de acceso como tamaño de pantalla o cómo abrir una pestaña); H1, una pregunta orientadora o referencia a un ejemplo; H2, procedimiento mostrado, copia de código o ejecución por el docente. No confundir estos niveles de ayuda con las estaciones A0–A8. Registrar incidencias de acceso por separado e indicar si impidieron completar la evaluación.
 - **Evidencia de salida:** guardar agregados, no nombres: asistentes, cuántos iniciaron A7/A8, cuántos generaron producto verificable, cuántos hicieron variante con nivel de ayuda H0 y cuántos dieron defensa sustentada. Registrar en qué minuto comenzó y terminó cada tramo y los bloqueos de acceso. Reportar porcentajes sobre quienes iniciaron el bloque, junto con sus denominadores y los conteos de exclusión. Si nadie inicia, el porcentaje no aplica.
