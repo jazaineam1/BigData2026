@@ -79,3 +79,9 @@ El 4,34/5 corresponde a la valoración anterior. Para recalificar se necesitan e
 - [Databricks, talleres de fundamentos](https://www.databricks.com/resources/webinar/databricks-foundational-workshops). Se adapta el trabajo práctico orientado a una tarea de ingeniería. S01 puede realizarse con datos incorporados sin abrir una cuenta de Databricks.
 
 Son decisiones de diseño. La comparación no demuestra superioridad ni resultados de aprendizaje en esta cohorte.
+
+## Iteración 08 · Proyectar y experimentar
+
+Abrir la presentación y dejar que el grupo interprete el mosaico. Cada marca corresponde a un ID esperado. En la primera actividad, mover el salto de 40 a 50 y luego a 60. Pedir anticipar qué ocurrirá antes de iniciar la simulación. En 12B volver al mismo mapa y comprobar en A5 las ausencias con Python. Las animaciones recorren parámetros y pueden pausarse. No representan tiempos reales de procesamiento.
+
+En las escenas de entidades se trabaja con los primeros registros del corte, no con una muestra aleatoria. En memoria, distinguir el modelo mínimo por tipo de la medición de pandas. En la media, el ejemplo interactivo y el del cuaderno tienen lotes diferentes. Pedir explicar por qué se conserva el método y cambia el resultado. En el cuaderno los seis gráficos guardados son referencias, se actualizan al ejecutar. Requieren matplotlib. El apéndice se despliega por tema. Se conservan 159 minutos y dos recursos.

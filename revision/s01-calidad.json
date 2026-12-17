@@ -19,11 +19,11 @@
   "word_count": {
     "reading_gross": 8561,
     "chapters_gross": 17513,
-    "notebook_markdown_gross": 15820,
+    "notebook_markdown_gross": 15962,
     "formative_gross": 2367,
-    "total_gross": 44261,
+    "total_gross": 44403,
     "required_eligible": 40000,
-    "lexical_exact_dedup": 43915,
+    "lexical_exact_dedup": 43967,
     "near_matches": 0,
     "eligible_verified": null,
     "editorial_review_pending": true,
@@ -292,7 +292,9 @@
     "diagnostic_tools": 21,
     "prediction_tools": 6,
     "planned_minutes": 159,
-    "transfer_minutes": 9
+    "transfer_minutes": 9,
+    "primary_simulations": 12,
+    "notebook_figures": 6
   },
   "score_basis": "Valoración previa. No recalificada sin evidencia de aula."
 }
