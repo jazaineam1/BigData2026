@@ -1,0 +1,62 @@
+name: S01 revisión alternativa - QA ligero
+
+# No programa ejecuciones, publica Pages, ni solicita credenciales.
+on:
+  push:
+    branches: [mejora-pedagogica-integral]
+    paths:
+      - 'revision/**'
+      - 'assets/pedagogia/**'
+      - 'Datos/tc2_corpus_2026.json'
+      - 'Datos/s10_imagenes_reales/inputs.json'
+      - 'utils/*s01*'
+      - 'docs/S01*'
+      - '.github/workflows/s01-revision-qa.yml'
+  pull_request:
+    branches: [mejora-pedagogica-integral]
+    paths:
+      - 'revision/**'
+      - 'assets/pedagogia/**'
+      - 'Datos/tc2_corpus_2026.json'
+      - 'Datos/s10_imagenes_reales/inputs.json'
+      - 'utils/*s01*'
+      - 'docs/S01*'
+      - '.github/workflows/s01-revision-qa.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-s01-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  s01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      MPLBACKEND: Agg
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Verificar estructura, duración, corpus, sintaxis y puerta pedagógica
+        run: python utils/validar_s01_revision.py
+      - name: Verificar HTML generado sin modificarlo
+        run: |
+          node --version
+          node utils/build_s01_revision.js --check
+      - name: Instalar dependencias de la prueba local pequeña
+        run: python -m pip install pandas==2.2.3 matplotlib==3.10.8 ipython==9.19.1
+      - name: Verificar recuperación y entrega ZIP con casos sintéticos
+        run: python utils/probar_s01_iteracion.py
+      - name: Comprobar que la validación no alteró archivos
+        run: test -z "$(git status --porcelain)"
+      - name: Registrar alcance de la validación
+        run: |
+          printf '%s\n' '### S01: QA técnico local' 'Estructura, HTML y regresión del ticket/ZIP comprobados.' 'No certifica aprendizaje, ensayo humano de 159 minutos, acceso Colab estudiantil ni auditoría editorial. No abre S02.' >> "$GITHUB_STEP_SUMMARY"
